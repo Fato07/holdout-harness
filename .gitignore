@@ -1,0 +1,18 @@
+# Local environments and caches
+.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Local run outputs and generated summaries
+artifacts/
+runs/
+
+# Sealed answer keys, provenance, and unblinded candidate fixtures
+data/*/sealed/
+fixtures/
+*_PRIVATE.*
+.env

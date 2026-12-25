@@ -1,0 +1,1123 @@
+{
+  "bands": [
+    "delta",
+    "theta",
+    "alpha",
+    "beta"
+  ],
+  "benchmark_type": "synthetic_split_integrity_and_spectral_spatial",
+  "channels": [
+    "F3",
+    "F4",
+    "O1",
+    "O2"
+  ],
+  "classes": [
+    "occipital_dominant",
+    "frontal_dominant",
+    "left_lateralized",
+    "right_lateralized"
+  ],
+  "domain": "neuro_eeg_v1",
+  "split_spec": {
+    "chronological": true,
+    "cutoff_date": "2026-11-01",
+    "min_guard_gap_sec": 2.0,
+    "require_content_hash_disjoint": true,
+    "require_session_disjoint": true,
+    "require_subject_disjoint": true,
+    "split_unit": "subject",
+    "stride_sec": 6.0,
+    "window_sec": 4.0
+  },
+  "test_epochs": [
+    {
+      "epoch_id": "eval_ep_01",
+      "features": {
+        "F3": {
+          "alpha": 22.2037,
+          "beta": 25.4228,
+          "delta": 71.7758,
+          "theta": 67.6427
+        },
+        "F4": {
+          "alpha": 0.5817,
+          "beta": 0.841,
+          "delta": 2.0792,
+          "theta": 1.8865
+        },
+        "O1": {
+          "alpha": 1.4801,
+          "beta": 0.8664,
+          "delta": 1.984,
+          "theta": 0.7284
+        },
+        "O2": {
+          "alpha": 1.9858,
+          "beta": 0.211,
+          "delta": 1.07,
+          "theta": 1.2292
+        }
+      },
+      "item_id": "neuro_ep_01",
+      "sampling_rate_hz": 256,
+      "stride_sec": 6.0,
+      "subject_id": "participant_te_04",
+      "window_sec": 4.0
+    },
+    {
+      "epoch_id": "eval_ep_02",
+      "features": {
+        "F3": {
+          "alpha": 20.514,
+          "beta": 36.3457,
+          "delta": 55.3812,
+          "theta": 85.9331
+        },
+        "F4": {
+          "alpha": 2.0211,
+          "beta": 2.0211,
+          "delta": 1.0592,
+          "theta": 1.2089
+        },
+        "O1": {
+          "alpha": 0.6482,
+          "beta": 1.0815,
+          "delta": 1.6096,
+          "theta": 1.4352
+        },
+        "O2": {
+          "alpha": 72.5516,
+          "beta": 34.1626,
+          "delta": 37.1336,
+          "theta": 38.1759
+        }
+      },
+      "item_id": "neuro_ep_02",
+      "sampling_rate_hz": 256,
+      "stride_sec": 6.0,
+      "subject_id": "participant_te_01",
+      "window_sec": 4.0
+    },
+    {
+      "epoch_id": "eval_ep_03",
+      "features": {
+        "F3": {
+          "alpha": 3.2143,
+          "beta": 1.5406,
+          "delta": 2.4084,
+          "theta": 2.2232
+        },
+        "F4": {
+          "alpha": 116.0527,
+          "beta": 72.5339,
+          "delta": 99.0953,
+          "theta": 82.7538
+        },
+        "O1": {
+          "alpha": 49.7231,
+          "beta": 63.2446,
+          "delta": 112.4204,
+          "theta": 93.4637
+        },
+        "O2": {
+          "alpha": 1.3436,
+          "beta": 2.0954,
+          "delta": 2.993,
+          "theta": 4.305
+        }
+      },
+      "item_id": "neuro_ep_03",
+      "sampling_rate_hz": 256,
+      "stride_sec": 6.0,
+      "subject_id": "participant_te_02",
+      "window_sec": 4.0
+    },
+    {
+      "epoch_id": "eval_ep_04",
+      "features": {
+        "F3": {
+          "alpha": 3.3279,
+          "beta": 2.1157,
+          "delta": 3.6203,
+          "theta": 2.2612
+        },
+        "F4": {
+          "alpha": 26.4635,
+          "beta": 52.1677,
+          "delta": 184.7402,
+          "theta": 148.4397
+        },
+        "O1": {
+          "alpha": 81.0137,
+          "beta": 53.2934,
+          "delta": 138.8467,
+          "theta": 78.7946
+        },
+        "O2": {
+          "alpha": 1.9588,
+          "beta": 1.6627,
+          "delta": 5.0444,
+          "theta": 3.7172
+        }
+      },
+      "item_id": "neuro_ep_04",
+      "sampling_rate_hz": 256,
+      "stride_sec": 6.0,
+      "subject_id": "participant_te_02",
+      "window_sec": 4.0
+    },
+    {
+      "epoch_id": "eval_ep_05",
+      "features": {
+        "F3": {
+          "alpha": 13.3164,
+          "beta": 9.6166,
+          "delta": 48.7755,
+          "theta": 52.4826
+        },
+        "F4": {
+          "alpha": 0.2012,
+          "beta": 1.0856,
+          "delta": 1.2617,
+          "theta": 1.7936
+        },
+        "O1": {
+          "alpha": 0.9083,
+          "beta": 0.6204,
+          "delta": 0.8392,
+          "theta": 1.3048
+        },
+        "O2": {
+          "alpha": 0.9864,
+          "beta": 0.4764,
+          "delta": 1.1365,
+          "theta": 0.5143
+        }
+      },
+      "item_id": "neuro_ep_05",
+      "sampling_rate_hz": 256,
+      "stride_sec": 6.0,
+      "subject_id": "participant_te_04",
+      "window_sec": 4.0
+    },
+    {
+      "epoch_id": "eval_ep_06",
+      "features": {
+        "F3": {
+          "alpha": 2.3417,
+          "beta": 1.7956,
+          "delta": 1.1953,
+          "theta": 1.2688
+        },
+        "F4": {
+          "alpha": 81.9535,
+          "beta": 29.4558,
+          "delta": 30.0993,
+          "theta": 73.4773
+        },
+        "O1": {
+          "alpha": 37.1704,
+          "beta": 8.7749,
+          "delta": 89.6613,
+          "theta": 74.7879
+        },
+        "O2": {
+          "alpha": 1.149,
+          "beta": 1.398,
+          "delta": 2.3451,
+          "theta": 2.7465
+        }
+      },
+      "item_id": "neuro_ep_06",
+      "sampling_rate_hz": 256,
+      "stride_sec": 6.0,
+      "subject_id": "participant_te_02",
+      "window_sec": 4.0
+    },
+    {
+      "epoch_id": "eval_ep_07",
+      "features": {
+        "F3": {
+          "alpha": 1.639,
+          "beta": 1.322,
+          "delta": 2.6778,
+          "theta": 2.4415
+        },
+        "F4": {
+          "alpha": 2.6357,
+          "beta": 3.0799,
+          "delta": 2.03,
+          "theta": 1.5034
+        },
+        "O1": {
+          "alpha": 53.2285,
+          "beta": 36.9845,
+          "delta": 91.4736,
+          "theta": 84.5374
+        },
+        "O2": {
+          "alpha": 3.6158,
+          "beta": 1.2349,
+          "delta": 2.6783,
+          "theta": 1.2797
+        }
+      },
+      "item_id": "neuro_ep_07",
+      "sampling_rate_hz": 256,
+      "stride_sec": 6.0,
+      "subject_id": "participant_te_03",
+      "window_sec": 4.0
+    },
+    {
+      "epoch_id": "eval_ep_08",
+      "features": {
+        "F3": {
+          "alpha": 90.506,
+          "beta": 70.794,
+          "delta": 41.8503,
+          "theta": 50.7878
+        },
+        "F4": {
+          "alpha": 1.2818,
+          "beta": 1.9327,
+          "delta": 2.6483,
+          "theta": 2.0999
+        },
+        "O1": {
+          "alpha": 1.9989,
+          "beta": 1.9921,
+          "delta": 1.0972,
+          "theta": 1.2691
+        },
+        "O2": {
+          "alpha": 34.3705,
+          "beta": 38.0706,
+          "delta": 84.2957,
+          "theta": 85.7264
+        }
+      },
+      "item_id": "neuro_ep_08",
+      "sampling_rate_hz": 256,
+      "stride_sec": 6.0,
+      "subject_id": "participant_te_01",
+      "window_sec": 4.0
+    },
+    {
+      "epoch_id": "eval_ep_09",
+      "features": {
+        "F3": {
+          "alpha": 1.4942,
+          "beta": 1.1035,
+          "delta": 2.8256,
+          "theta": 3.9605
+        },
+        "F4": {
+          "alpha": 1.615,
+          "beta": 2.4502,
+          "delta": 3.5226,
+          "theta": 3.4742
+        },
+        "O1": {
+          "alpha": 122.7682,
+          "beta": 97.0626,
+          "delta": 20.5658,
+          "theta": 90.1769
+        },
+        "O2": {
+          "alpha": 3.7038,
+          "beta": 4.0082,
+          "delta": 1.7694,
+          "theta": 2.3318
+        }
+      },
+      "item_id": "neuro_ep_09",
+      "sampling_rate_hz": 256,
+      "stride_sec": 6.0,
+      "subject_id": "participant_te_03",
+      "window_sec": 4.0
+    },
+    {
+      "epoch_id": "eval_ep_10",
+      "features": {
+        "F3": {
+          "alpha": 0.5803,
+          "beta": 0.2663,
+          "delta": 2.3743,
+          "theta": 1.7859
+        },
+        "F4": {
+          "alpha": 53.7602,
+          "beta": 33.1383,
+          "delta": 66.5677,
+          "theta": 35.0788
+        },
+        "O1": {
+          "alpha": 9.0053,
+          "beta": 17.585,
+          "delta": 84.4406,
+          "theta": 55.6961
+        },
+        "O2": {
+          "alpha": 2.2242,
+          "beta": 1.0511,
+          "delta": 1.921,
+          "theta": 0.9663
+        }
+      },
+      "item_id": "neuro_ep_10",
+      "sampling_rate_hz": 256,
+      "stride_sec": 6.0,
+      "subject_id": "participant_te_02",
+      "window_sec": 4.0
+    },
+    {
+      "epoch_id": "eval_ep_11",
+      "features": {
+        "F3": {
+          "alpha": 2.1559,
+          "beta": 2.4082,
+          "delta": 1.8444,
+          "theta": 2.3078
+        },
+        "F4": {
+          "alpha": 2.6278,
+          "beta": 2.1929,
+          "delta": 1.6814,
+          "theta": 1.9569
+        },
+        "O1": {
+          "alpha": 42.8113,
+          "beta": 93.4102,
+          "delta": 68.7654,
+          "theta": 69.894
+        },
+        "O2": {
+          "alpha": 2.4335,
+          "beta": 1.9803,
+          "delta": 2.6794,
+          "theta": 2.4039
+        }
+      },
+      "item_id": "neuro_ep_11",
+      "sampling_rate_hz": 256,
+      "stride_sec": 6.0,
+      "subject_id": "participant_te_03",
+      "window_sec": 4.0
+    },
+    {
+      "epoch_id": "eval_ep_12",
+      "features": {
+        "F3": {
+          "alpha": 0.2848,
+          "beta": 0.2124,
+          "delta": 5.1861,
+          "theta": 2.3457
+        },
+        "F4": {
+          "alpha": 79.0705,
+          "beta": 22.096,
+          "delta": 107.483,
+          "theta": 61.7672
+        },
+        "O1": {
+          "alpha": 14.6262,
+          "beta": 22.8301,
+          "delta": 127.4512,
+          "theta": 90.1733
+        },
+        "O2": {
+          "alpha": 2.4046,
+          "beta": 1.1375,
+          "delta": 3.0032,
+          "theta": 2.2941
+        }
+      },
+      "item_id": "neuro_ep_12",
+      "sampling_rate_hz": 256,
+      "stride_sec": 6.0,
+      "subject_id": "participant_te_02",
+      "window_sec": 4.0
+    },
+    {
+      "epoch_id": "eval_ep_13",
+      "features": {
+        "F3": {
+          "alpha": 31.3619,
+          "beta": 16.4986,
+          "delta": 140.9399,
+          "theta": 95.2096
+        },
+        "F4": {
+          "alpha": 1.1762,
+          "beta": 0.5561,
+          "delta": 3.2322,
+          "theta": 3.3291
+        },
+        "O1": {
+          "alpha": 1.7604,
+          "beta": 1.5528,
+          "delta": 2.215,
+          "theta": 2.0054
+        },
+        "O2": {
+          "alpha": 1.9244,
+          "beta": 1.0837,
+          "delta": 2.1195,
+          "theta": 1.1218
+        }
+      },
+      "item_id": "neuro_ep_13",
+      "sampling_rate_hz": 256,
+      "stride_sec": 6.0,
+      "subject_id": "participant_te_04",
+      "window_sec": 4.0
+    },
+    {
+      "epoch_id": "eval_ep_14",
+      "features": {
+        "F3": {
+          "alpha": 2.7428,
+          "beta": 0.8788,
+          "delta": 2.9585,
+          "theta": 3.1561
+        },
+        "F4": {
+          "alpha": 5.8358,
+          "beta": 32.9045,
+          "delta": 153.2774,
+          "theta": 135.2699
+        },
+        "O1": {
+          "alpha": 58.4414,
+          "beta": 43.6353,
+          "delta": 110.0742,
+          "theta": 70.002
+        },
+        "O2": {
+          "alpha": 1.6321,
+          "beta": 1.9766,
+          "delta": 4.4271,
+          "theta": 3.0305
+        }
+      },
+      "item_id": "neuro_ep_14",
+      "sampling_rate_hz": 256,
+      "stride_sec": 6.0,
+      "subject_id": "participant_te_02",
+      "window_sec": 4.0
+    },
+    {
+      "epoch_id": "eval_ep_15",
+      "features": {
+        "F3": {
+          "alpha": 44.2416,
+          "beta": 22.5179,
+          "delta": 109.4259,
+          "theta": 109.0109
+        },
+        "F4": {
+          "alpha": 1.4056,
+          "beta": 1.8361,
+          "delta": 3.089,
+          "theta": 2.9384
+        },
+        "O1": {
+          "alpha": 1.7192,
+          "beta": 1.211,
+          "delta": 3.5479,
+          "theta": 1.6624
+        },
+        "O2": {
+          "alpha": 2.4149,
+          "beta": 1.5322,
+          "delta": 2.6546,
+          "theta": 0.3652
+        }
+      },
+      "item_id": "neuro_ep_15",
+      "sampling_rate_hz": 256,
+      "stride_sec": 6.0,
+      "subject_id": "participant_te_04",
+      "window_sec": 4.0
+    },
+    {
+      "epoch_id": "eval_ep_16",
+      "features": {
+        "F3": {
+          "alpha": 0.7324,
+          "beta": 0.6831,
+          "delta": 0.4906,
+          "theta": 0.7024
+        },
+        "F4": {
+          "alpha": 0.9126,
+          "beta": 0.855,
+          "delta": 0.5387,
+          "theta": 0.4948
+        },
+        "O1": {
+          "alpha": 21.8608,
+          "beta": 8.5516,
+          "delta": 33.1707,
+          "theta": 25.2109
+        },
+        "O2": {
+          "alpha": 0.8166,
+          "beta": 0.4756,
+          "delta": 0.9119,
+          "theta": 0.8276
+        }
+      },
+      "item_id": "neuro_ep_16",
+      "sampling_rate_hz": 256,
+      "stride_sec": 6.0,
+      "subject_id": "participant_te_03",
+      "window_sec": 4.0
+    },
+    {
+      "epoch_id": "eval_ep_17",
+      "features": {
+        "F3": {
+          "alpha": 30.7402,
+          "beta": 4.1112,
+          "delta": 110.2954,
+          "theta": 62.4045
+        },
+        "F4": {
+          "alpha": 2.2989,
+          "beta": 0.6709,
+          "delta": 1.4184,
+          "theta": 1.4076
+        },
+        "O1": {
+          "alpha": 0.9713,
+          "beta": 0.7395,
+          "delta": 2.1241,
+          "theta": 1.2246
+        },
+        "O2": {
+          "alpha": 1.0501,
+          "beta": 1.4957,
+          "delta": 1.8545,
+          "theta": 0.6588
+        }
+      },
+      "item_id": "neuro_ep_17",
+      "sampling_rate_hz": 256,
+      "stride_sec": 6.0,
+      "subject_id": "participant_te_04",
+      "window_sec": 4.0
+    },
+    {
+      "epoch_id": "eval_ep_18",
+      "features": {
+        "F3": {
+          "alpha": 36.38,
+          "beta": 55.6709,
+          "delta": 16.8572,
+          "theta": 22.4944
+        },
+        "F4": {
+          "alpha": 1.5213,
+          "beta": 1.3602,
+          "delta": 0.2825,
+          "theta": 0.6059
+        },
+        "O1": {
+          "alpha": 0.9557,
+          "beta": 0.7012,
+          "delta": 0.6884,
+          "theta": 0.8446
+        },
+        "O2": {
+          "alpha": 16.6571,
+          "beta": 29.7309,
+          "delta": 32.9337,
+          "theta": 40.0192
+        }
+      },
+      "item_id": "neuro_ep_18",
+      "sampling_rate_hz": 256,
+      "stride_sec": 6.0,
+      "subject_id": "participant_te_01",
+      "window_sec": 4.0
+    },
+    {
+      "epoch_id": "eval_ep_19",
+      "features": {
+        "F3": {
+          "alpha": 1.223,
+          "beta": 0.323,
+          "delta": 1.2969,
+          "theta": 1.3825
+        },
+        "F4": {
+          "alpha": 51.8789,
+          "beta": 23.1696,
+          "delta": 40.4133,
+          "theta": 35.4618
+        },
+        "O1": {
+          "alpha": 18.6165,
+          "beta": 6.5109,
+          "delta": 72.1808,
+          "theta": 43.6769
+        },
+        "O2": {
+          "alpha": 0.5451,
+          "beta": 0.1096,
+          "delta": 2.5765,
+          "theta": 1.4338
+        }
+      },
+      "item_id": "neuro_ep_19",
+      "sampling_rate_hz": 256,
+      "stride_sec": 6.0,
+      "subject_id": "participant_te_02",
+      "window_sec": 4.0
+    },
+    {
+      "epoch_id": "eval_ep_20",
+      "features": {
+        "F3": {
+          "alpha": 1.8594,
+          "beta": 1.2445,
+          "delta": 2.3796,
+          "theta": 2.0615
+        },
+        "F4": {
+          "alpha": 3.2314,
+          "beta": 2.7993,
+          "delta": 1.2769,
+          "theta": 0.8944
+        },
+        "O1": {
+          "alpha": 78.6581,
+          "beta": 40.8117,
+          "delta": 59.0725,
+          "theta": 69.9893
+        },
+        "O2": {
+          "alpha": 3.2191,
+          "beta": 3.2825,
+          "delta": 0.8375,
+          "theta": 1.1929
+        }
+      },
+      "item_id": "neuro_ep_20",
+      "sampling_rate_hz": 256,
+      "stride_sec": 6.0,
+      "subject_id": "participant_te_03",
+      "window_sec": 4.0
+    },
+    {
+      "epoch_id": "eval_ep_21",
+      "features": {
+        "F3": {
+          "alpha": 121.9953,
+          "beta": 116.0183,
+          "delta": 28.2809,
+          "theta": 43.6201
+        },
+        "F4": {
+          "alpha": 3.2284,
+          "beta": 2.2968,
+          "delta": 1.9772,
+          "theta": 2.4158
+        },
+        "O1": {
+          "alpha": 3.6696,
+          "beta": 2.2435,
+          "delta": 0.2171,
+          "theta": 1.7103
+        },
+        "O2": {
+          "alpha": 95.2882,
+          "beta": 33.2273,
+          "delta": 57.541,
+          "theta": 103.5324
+        }
+      },
+      "item_id": "neuro_ep_21",
+      "sampling_rate_hz": 256,
+      "stride_sec": 6.0,
+      "subject_id": "participant_te_01",
+      "window_sec": 4.0
+    },
+    {
+      "epoch_id": "eval_ep_22",
+      "features": {
+        "F3": {
+          "alpha": 0.9388,
+          "beta": 0.9594,
+          "delta": 0.8922,
+          "theta": 0.9494
+        },
+        "F4": {
+          "alpha": 0.7214,
+          "beta": 1.1401,
+          "delta": 0.9398,
+          "theta": 1.2508
+        },
+        "O1": {
+          "alpha": 42.5521,
+          "beta": 42.7207,
+          "delta": 14.0485,
+          "theta": 35.333
+        },
+        "O2": {
+          "alpha": 1.7265,
+          "beta": 1.4629,
+          "delta": 0.7072,
+          "theta": 0.7502
+        }
+      },
+      "item_id": "neuro_ep_22",
+      "sampling_rate_hz": 256,
+      "stride_sec": 6.0,
+      "subject_id": "participant_te_03",
+      "window_sec": 4.0
+    },
+    {
+      "epoch_id": "eval_ep_23",
+      "features": {
+        "F3": {
+          "alpha": 1.3608,
+          "beta": 1.3048,
+          "delta": 1.2676,
+          "theta": 1.3906
+        },
+        "F4": {
+          "alpha": 1.1456,
+          "beta": 0.8904,
+          "delta": 1.6548,
+          "theta": 2.2798
+        },
+        "O1": {
+          "alpha": 53.5466,
+          "beta": 57.1603,
+          "delta": 44.353,
+          "theta": 40.7008
+        },
+        "O2": {
+          "alpha": 1.8896,
+          "beta": 1.9448,
+          "delta": 1.3353,
+          "theta": 1.7551
+        }
+      },
+      "item_id": "neuro_ep_23",
+      "sampling_rate_hz": 256,
+      "stride_sec": 6.0,
+      "subject_id": "participant_te_03",
+      "window_sec": 4.0
+    },
+    {
+      "epoch_id": "eval_ep_24",
+      "features": {
+        "F3": {
+          "alpha": 119.6307,
+          "beta": 93.9452,
+          "delta": 59.9478,
+          "theta": 53.8393
+        },
+        "F4": {
+          "alpha": 1.61,
+          "beta": 2.6001,
+          "delta": 2.9886,
+          "theta": 2.5171
+        },
+        "O1": {
+          "alpha": 3.373,
+          "beta": 1.9279,
+          "delta": 1.5529,
+          "theta": 1.4185
+        },
+        "O2": {
+          "alpha": 16.9725,
+          "beta": 71.5298,
+          "delta": 75.2173,
+          "theta": 116.3875
+        }
+      },
+      "item_id": "neuro_ep_24",
+      "sampling_rate_hz": 256,
+      "stride_sec": 6.0,
+      "subject_id": "participant_te_01",
+      "window_sec": 4.0
+    },
+    {
+      "epoch_id": "eval_ep_25",
+      "features": {
+        "F3": {
+          "alpha": 39.0344,
+          "beta": 40.0144,
+          "delta": 95.5106,
+          "theta": 74.5485
+        },
+        "F4": {
+          "alpha": 0.4347,
+          "beta": 0.5934,
+          "delta": 3.6341,
+          "theta": 2.5038
+        },
+        "O1": {
+          "alpha": 2.0941,
+          "beta": 1.0398,
+          "delta": 2.3279,
+          "theta": 1.6306
+        },
+        "O2": {
+          "alpha": 0.9485,
+          "beta": 0.1199,
+          "delta": 3.7527,
+          "theta": 1.7516
+        }
+      },
+      "item_id": "neuro_ep_25",
+      "sampling_rate_hz": 256,
+      "stride_sec": 6.0,
+      "subject_id": "participant_te_04",
+      "window_sec": 4.0
+    },
+    {
+      "epoch_id": "eval_ep_26",
+      "features": {
+        "F3": {
+          "alpha": 22.3417,
+          "beta": 38.588,
+          "delta": 26.3669,
+          "theta": 35.8902
+        },
+        "F4": {
+          "alpha": 1.3069,
+          "beta": 1.089,
+          "delta": 0.7752,
+          "theta": 0.8253
+        },
+        "O1": {
+          "alpha": 0.3645,
+          "beta": 1.0197,
+          "delta": 0.5838,
+          "theta": 1.3598
+        },
+        "O2": {
+          "alpha": 42.0763,
+          "beta": 40.3936,
+          "delta": 14.0651,
+          "theta": 20.3279
+        }
+      },
+      "item_id": "neuro_ep_26",
+      "sampling_rate_hz": 256,
+      "stride_sec": 6.0,
+      "subject_id": "participant_te_01",
+      "window_sec": 4.0
+    },
+    {
+      "epoch_id": "eval_ep_27",
+      "features": {
+        "F3": {
+          "alpha": 70.2523,
+          "beta": 33.2817,
+          "delta": 93.1671,
+          "theta": 26.8574
+        },
+        "F4": {
+          "alpha": 1.589,
+          "beta": 0.7848,
+          "delta": 2.0157,
+          "theta": 1.4612
+        },
+        "O1": {
+          "alpha": 1.3152,
+          "beta": 0.9091,
+          "delta": 2.1754,
+          "theta": 2.0236
+        },
+        "O2": {
+          "alpha": 0.5902,
+          "beta": 0.9717,
+          "delta": 2.3449,
+          "theta": 1.4632
+        }
+      },
+      "item_id": "neuro_ep_27",
+      "sampling_rate_hz": 256,
+      "stride_sec": 6.0,
+      "subject_id": "participant_te_04",
+      "window_sec": 4.0
+    },
+    {
+      "epoch_id": "eval_ep_28",
+      "features": {
+        "F3": {
+          "alpha": 69.5731,
+          "beta": 78.497,
+          "delta": 56.9351,
+          "theta": 24.2067
+        },
+        "F4": {
+          "alpha": 0.5365,
+          "beta": 0.6323,
+          "delta": 3.1112,
+          "theta": 2.4678
+        },
+        "O1": {
+          "alpha": 1.5383,
+          "beta": 1.6808,
+          "delta": 1.5232,
+          "theta": 1.2218
+        },
+        "O2": {
+          "alpha": 1.1881,
+          "beta": 0.5037,
+          "delta": 2.0498,
+          "theta": 1.7215
+        }
+      },
+      "item_id": "neuro_ep_28",
+      "sampling_rate_hz": 256,
+      "stride_sec": 6.0,
+      "subject_id": "participant_te_04",
+      "window_sec": 4.0
+    },
+    {
+      "epoch_id": "eval_ep_29",
+      "features": {
+        "F3": {
+          "alpha": 2.1062,
+          "beta": 1.0767,
+          "delta": 1.9699,
+          "theta": 1.8514
+        },
+        "F4": {
+          "alpha": 42.0347,
+          "beta": 7.4815,
+          "delta": 110.1062,
+          "theta": 65.5568
+        },
+        "O1": {
+          "alpha": 78.0697,
+          "beta": 35.7451,
+          "delta": 77.1541,
+          "theta": 31.1753
+        },
+        "O2": {
+          "alpha": 1.1452,
+          "beta": 1.6066,
+          "delta": 2.6787,
+          "theta": 2.2134
+        }
+      },
+      "item_id": "neuro_ep_29",
+      "sampling_rate_hz": 256,
+      "stride_sec": 6.0,
+      "subject_id": "participant_te_02",
+      "window_sec": 4.0
+    },
+    {
+      "epoch_id": "eval_ep_30",
+      "features": {
+        "F3": {
+          "alpha": 2.3066,
+          "beta": 2.1389,
+          "delta": 2.5727,
+          "theta": 2.763
+        },
+        "F4": {
+          "alpha": 2.2307,
+          "beta": 1.8541,
+          "delta": 3.3711,
+          "theta": 2.0511
+        },
+        "O1": {
+          "alpha": 112.1492,
+          "beta": 55.9797,
+          "delta": 63.7721,
+          "theta": 78.5025
+        },
+        "O2": {
+          "alpha": 3.6201,
+          "beta": 3.3664,
+          "delta": 2.9032,
+          "theta": 1.9711
+        }
+      },
+      "item_id": "neuro_ep_30",
+      "sampling_rate_hz": 256,
+      "stride_sec": 6.0,
+      "subject_id": "participant_te_03",
+      "window_sec": 4.0
+    },
+    {
+      "epoch_id": "eval_ep_31",
+      "features": {
+        "F3": {
+          "alpha": 29.2358,
+          "beta": 34.5898,
+          "delta": 19.2978,
+          "theta": 32.2389
+        },
+        "F4": {
+          "alpha": 1.1982,
+          "beta": 1.3976,
+          "delta": 0.59,
+          "theta": 0.6025
+        },
+        "O1": {
+          "alpha": 0.704,
+          "beta": 0.8875,
+          "delta": 0.3844,
+          "theta": 1.1071
+        },
+        "O2": {
+          "alpha": 40.4338,
+          "beta": 46.1297,
+          "delta": 3.1629,
+          "theta": 26.9233
+        }
+      },
+      "item_id": "neuro_ep_31",
+      "sampling_rate_hz": 256,
+      "stride_sec": 6.0,
+      "subject_id": "participant_te_01",
+      "window_sec": 4.0
+    },
+    {
+      "epoch_id": "eval_ep_32",
+      "features": {
+        "F3": {
+          "alpha": 145.6571,
+          "beta": 76.0057,
+          "delta": 93.0756,
+          "theta": 100.5059
+        },
+        "F4": {
+          "alpha": 5.2975,
+          "beta": 4.1336,
+          "delta": 2.9218,
+          "theta": 1.4826
+        },
+        "O1": {
+          "alpha": 2.8612,
+          "beta": 2.232,
+          "delta": 3.2106,
+          "theta": 3.1632
+        },
+        "O2": {
+          "alpha": 97.7964,
+          "beta": 73.7217,
+          "delta": 75.9028,
+          "theta": 146.4541
+        }
+      },
+      "item_id": "neuro_ep_32",
+      "sampling_rate_hz": 256,
+      "stride_sec": 6.0,
+      "subject_id": "participant_te_01",
+      "window_sec": 4.0
+    }
+  ]
+}

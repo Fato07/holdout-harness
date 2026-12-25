@@ -1,0 +1,2467 @@
+{
+  "bands": [
+    "delta",
+    "theta",
+    "alpha",
+    "beta"
+  ],
+  "benchmark_type": "synthetic_split_integrity_and_spectral_spatial",
+  "channels": [
+    "F3",
+    "F4",
+    "O1",
+    "O2"
+  ],
+  "classes": [
+    "occipital_dominant",
+    "frontal_dominant",
+    "left_lateralized",
+    "right_lateralized"
+  ],
+  "domain": "neuro_eeg_v1",
+  "split_spec": {
+    "chronological": true,
+    "cutoff_date": "2026-11-01",
+    "min_guard_gap_sec": 2.0,
+    "require_content_hash_disjoint": true,
+    "require_session_disjoint": true,
+    "require_subject_disjoint": true,
+    "split_unit": "subject",
+    "stride_sec": 6.0,
+    "window_sec": 4.0
+  },
+  "train_epochs": [
+    {
+      "end_sec": 14.0,
+      "epoch_id": "tr_001",
+      "features": {
+        "F3": {
+          "alpha": 41.5276,
+          "beta": 48.4889,
+          "delta": 9.7975,
+          "theta": 17.5261
+        },
+        "F4": {
+          "alpha": 1.6632,
+          "beta": 1.2482,
+          "delta": 1.4242,
+          "theta": 2.233
+        },
+        "O1": {
+          "alpha": 2.1906,
+          "beta": 3.9252,
+          "delta": 1.5094,
+          "theta": 1.5275
+        },
+        "O2": {
+          "alpha": 2.2124,
+          "beta": 1.7406,
+          "delta": 2.1261,
+          "theta": 4.1631
+        }
+      },
+      "label": "left_lateralized",
+      "recording_id": "recording_tr_01",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_01",
+      "start_sec": 10.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_01",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 20.0,
+      "epoch_id": "tr_002",
+      "features": {
+        "F3": {
+          "alpha": 34.4945,
+          "beta": 28.9778,
+          "delta": 35.2672,
+          "theta": 44.6936
+        },
+        "F4": {
+          "alpha": 1.927,
+          "beta": 2.672,
+          "delta": 0.6707,
+          "theta": 1.7304
+        },
+        "O1": {
+          "alpha": 1.2267,
+          "beta": 2.0115,
+          "delta": 3.0821,
+          "theta": 3.1049
+        },
+        "O2": {
+          "alpha": 4.528,
+          "beta": 3.6327,
+          "delta": 1.2196,
+          "theta": 3.1212
+        }
+      },
+      "label": "right_lateralized",
+      "recording_id": "recording_tr_01",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_01",
+      "start_sec": 16.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_01",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 26.0,
+      "epoch_id": "tr_003",
+      "features": {
+        "F3": {
+          "alpha": 79.3911,
+          "beta": 64.0437,
+          "delta": 9.0825,
+          "theta": 11.1951
+        },
+        "F4": {
+          "alpha": 3.5542,
+          "beta": 4.0309,
+          "delta": 1.2378,
+          "theta": 0.7291
+        },
+        "O1": {
+          "alpha": 2.1001,
+          "beta": 2.6115,
+          "delta": 4.1609,
+          "theta": 3.0469
+        },
+        "O2": {
+          "alpha": 0.476,
+          "beta": 6.8725,
+          "delta": 4.4001,
+          "theta": 3.2881
+        }
+      },
+      "label": "frontal_dominant",
+      "recording_id": "recording_tr_01",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_01",
+      "start_sec": 22.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_01",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 32.0,
+      "epoch_id": "tr_004",
+      "features": {
+        "F3": {
+          "alpha": 63.2112,
+          "beta": 59.7461,
+          "delta": 12.7739,
+          "theta": 16.9167
+        },
+        "F4": {
+          "alpha": 2.5616,
+          "beta": 3.2174,
+          "delta": 1.7876,
+          "theta": 0.9992
+        },
+        "O1": {
+          "alpha": 2.4066,
+          "beta": 3.2391,
+          "delta": 2.4201,
+          "theta": 2.7156
+        },
+        "O2": {
+          "alpha": 2.5478,
+          "beta": 4.1664,
+          "delta": 2.1686,
+          "theta": 4.0736
+        }
+      },
+      "label": "frontal_dominant",
+      "recording_id": "recording_tr_01",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_01",
+      "start_sec": 28.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_01",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 14.0,
+      "epoch_id": "tr_005",
+      "features": {
+        "F3": {
+          "alpha": 29.0466,
+          "beta": 19.1246,
+          "delta": 7.2991,
+          "theta": 12.2715
+        },
+        "F4": {
+          "alpha": 1.0164,
+          "beta": 1.1338,
+          "delta": 1.1838,
+          "theta": 1.3253
+        },
+        "O1": {
+          "alpha": 1.5603,
+          "beta": 1.5094,
+          "delta": 1.5919,
+          "theta": 0.8602
+        },
+        "O2": {
+          "alpha": 1.5678,
+          "beta": 1.7941,
+          "delta": 1.2661,
+          "theta": 1.4863
+        }
+      },
+      "label": "left_lateralized",
+      "recording_id": "recording_tr_02",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_02",
+      "start_sec": 10.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_01",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 20.0,
+      "epoch_id": "tr_006",
+      "features": {
+        "F3": {
+          "alpha": 39.6696,
+          "beta": 42.8765,
+          "delta": 20.8072,
+          "theta": 23.633
+        },
+        "F4": {
+          "alpha": 1.0667,
+          "beta": 2.8473,
+          "delta": 1.6072,
+          "theta": 1.5145
+        },
+        "O1": {
+          "alpha": 3.5491,
+          "beta": 3.8628,
+          "delta": 0.4018,
+          "theta": 0.5769
+        },
+        "O2": {
+          "alpha": 1.7893,
+          "beta": 2.6734,
+          "delta": 3.9673,
+          "theta": 2.9557
+        }
+      },
+      "label": "left_lateralized",
+      "recording_id": "recording_tr_02",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_02",
+      "start_sec": 16.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_01",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 26.0,
+      "epoch_id": "tr_007",
+      "features": {
+        "F3": {
+          "alpha": 58.6599,
+          "beta": 66.8689,
+          "delta": 56.6243,
+          "theta": 98.0324
+        },
+        "F4": {
+          "alpha": 5.3666,
+          "beta": 5.0516,
+          "delta": 2.256,
+          "theta": 3.0139
+        },
+        "O1": {
+          "alpha": 2.621,
+          "beta": 6.3951,
+          "delta": 7.4676,
+          "theta": 4.8059
+        },
+        "O2": {
+          "alpha": 8.1234,
+          "beta": 7.0061,
+          "delta": 5.6712,
+          "theta": 4.9067
+        }
+      },
+      "label": "right_lateralized",
+      "recording_id": "recording_tr_02",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_02",
+      "start_sec": 22.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_01",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 32.0,
+      "epoch_id": "tr_008",
+      "features": {
+        "F3": {
+          "alpha": 107.4927,
+          "beta": 93.4015,
+          "delta": 23.8642,
+          "theta": 41.1118
+        },
+        "F4": {
+          "alpha": 2.9257,
+          "beta": 4.2279,
+          "delta": 2.2168,
+          "theta": 4.6798
+        },
+        "O1": {
+          "alpha": 8.3113,
+          "beta": 6.1934,
+          "delta": 1.2112,
+          "theta": 3.3367
+        },
+        "O2": {
+          "alpha": 3.4037,
+          "beta": 5.2344,
+          "delta": 5.8286,
+          "theta": 6.8595
+        }
+      },
+      "label": "left_lateralized",
+      "recording_id": "recording_tr_02",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_02",
+      "start_sec": 28.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_01",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 14.0,
+      "epoch_id": "tr_009",
+      "features": {
+        "F3": {
+          "alpha": 2.5341,
+          "beta": 1.505,
+          "delta": 6.3278,
+          "theta": 8.1798
+        },
+        "F4": {
+          "alpha": 60.0104,
+          "beta": 53.5414,
+          "delta": 108.3197,
+          "theta": 86.6359
+        },
+        "O1": {
+          "alpha": 5.6856,
+          "beta": 5.5405,
+          "delta": 6.5906,
+          "theta": 4.0283
+        },
+        "O2": {
+          "alpha": 5.4754,
+          "beta": 3.5805,
+          "delta": 2.855,
+          "theta": 3.3898
+        }
+      },
+      "label": "occipital_dominant",
+      "recording_id": "recording_tr_03",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_03",
+      "start_sec": 10.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_02",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 20.0,
+      "epoch_id": "tr_010",
+      "features": {
+        "F3": {
+          "alpha": 3.6089,
+          "beta": 2.6653,
+          "delta": 2.8025,
+          "theta": 2.2137
+        },
+        "F4": {
+          "alpha": 31.5721,
+          "beta": 11.7272,
+          "delta": 80.0044,
+          "theta": 84.3827
+        },
+        "O1": {
+          "alpha": 5.014,
+          "beta": 4.2292,
+          "delta": 3.7982,
+          "theta": 2.1137
+        },
+        "O2": {
+          "alpha": 1.8177,
+          "beta": 2.2367,
+          "delta": 4.4916,
+          "theta": 2.6108
+        }
+      },
+      "label": "left_lateralized",
+      "recording_id": "recording_tr_03",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_03",
+      "start_sec": 16.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_02",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 26.0,
+      "epoch_id": "tr_011",
+      "features": {
+        "F3": {
+          "alpha": 1.1995,
+          "beta": 1.4528,
+          "delta": 1.4038,
+          "theta": 2.348
+        },
+        "F4": {
+          "alpha": 39.9124,
+          "beta": 48.6643,
+          "delta": 15.7946,
+          "theta": 15.6107
+        },
+        "O1": {
+          "alpha": 1.4228,
+          "beta": 2.0274,
+          "delta": 2.6079,
+          "theta": 2.5063
+        },
+        "O2": {
+          "alpha": 2.4168,
+          "beta": 2.1156,
+          "delta": 0.9962,
+          "theta": 0.4774
+        }
+      },
+      "label": "right_lateralized",
+      "recording_id": "recording_tr_03",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_03",
+      "start_sec": 22.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_02",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 32.0,
+      "epoch_id": "tr_012",
+      "features": {
+        "F3": {
+          "alpha": 3.0764,
+          "beta": 3.2314,
+          "delta": 1.7578,
+          "theta": 1.6037
+        },
+        "F4": {
+          "alpha": 28.9433,
+          "beta": 15.4332,
+          "delta": 47.8429,
+          "theta": 54.2781
+        },
+        "O1": {
+          "alpha": 4.2107,
+          "beta": 3.6478,
+          "delta": 3.0576,
+          "theta": 1.1534
+        },
+        "O2": {
+          "alpha": 1.9361,
+          "beta": 2.2838,
+          "delta": 1.2415,
+          "theta": 3.1172
+        }
+      },
+      "label": "left_lateralized",
+      "recording_id": "recording_tr_03",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_03",
+      "start_sec": 28.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_02",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 14.0,
+      "epoch_id": "tr_013",
+      "features": {
+        "F3": {
+          "alpha": 2.2667,
+          "beta": 4.0168,
+          "delta": 5.1267,
+          "theta": 5.765
+        },
+        "F4": {
+          "alpha": 143.0794,
+          "beta": 71.1515,
+          "delta": 8.2341,
+          "theta": 54.0222
+        },
+        "O1": {
+          "alpha": 2.7597,
+          "beta": 3.0288,
+          "delta": 5.7163,
+          "theta": 7.8772
+        },
+        "O2": {
+          "alpha": 5.3213,
+          "beta": 3.583,
+          "delta": 3.0561,
+          "theta": 3.0861
+        }
+      },
+      "label": "right_lateralized",
+      "recording_id": "recording_tr_04",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_04",
+      "start_sec": 10.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_02",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 20.0,
+      "epoch_id": "tr_014",
+      "features": {
+        "F3": {
+          "alpha": 5.5925,
+          "beta": 4.0721,
+          "delta": 3.9289,
+          "theta": 3.4185
+        },
+        "F4": {
+          "alpha": 102.2971,
+          "beta": 68.9071,
+          "delta": 62.3479,
+          "theta": 40.2185
+        },
+        "O1": {
+          "alpha": 3.3689,
+          "beta": 5.0317,
+          "delta": 5.6645,
+          "theta": 3.6744
+        },
+        "O2": {
+          "alpha": 6.3514,
+          "beta": 4.9104,
+          "delta": 1.9778,
+          "theta": 1.2384
+        }
+      },
+      "label": "right_lateralized",
+      "recording_id": "recording_tr_04",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_04",
+      "start_sec": 16.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_02",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 26.0,
+      "epoch_id": "tr_015",
+      "features": {
+        "F3": {
+          "alpha": 4.0782,
+          "beta": 2.4287,
+          "delta": 1.6347,
+          "theta": 1.8725
+        },
+        "F4": {
+          "alpha": 28.4926,
+          "beta": 43.3035,
+          "delta": 38.9734,
+          "theta": 55.0303
+        },
+        "O1": {
+          "alpha": 4.7718,
+          "beta": 3.0309,
+          "delta": 0.5641,
+          "theta": 2.8442
+        },
+        "O2": {
+          "alpha": 1.1006,
+          "beta": 3.2914,
+          "delta": 2.9601,
+          "theta": 2.2816
+        }
+      },
+      "label": "left_lateralized",
+      "recording_id": "recording_tr_04",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_04",
+      "start_sec": 22.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_02",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 32.0,
+      "epoch_id": "tr_016",
+      "features": {
+        "F3": {
+          "alpha": 4.4404,
+          "beta": 6.185,
+          "delta": 4.2031,
+          "theta": 2.5976
+        },
+        "F4": {
+          "alpha": 77.8661,
+          "beta": 46.8202,
+          "delta": 83.9488,
+          "theta": 84.5761
+        },
+        "O1": {
+          "alpha": 7.4813,
+          "beta": 5.9637,
+          "delta": 4.6643,
+          "theta": 2.7404
+        },
+        "O2": {
+          "alpha": 4.8686,
+          "beta": 3.5871,
+          "delta": 4.1296,
+          "theta": 3.2146
+        }
+      },
+      "label": "left_lateralized",
+      "recording_id": "recording_tr_04",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_04",
+      "start_sec": 28.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_02",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 14.0,
+      "epoch_id": "tr_017",
+      "features": {
+        "F3": {
+          "alpha": 4.8451,
+          "beta": 2.2371,
+          "delta": 1.043,
+          "theta": 2.1132
+        },
+        "F4": {
+          "alpha": 1.866,
+          "beta": 2.3577,
+          "delta": 2.5478,
+          "theta": 2.3454
+        },
+        "O1": {
+          "alpha": 72.4592,
+          "beta": 36.6851,
+          "delta": 21.6658,
+          "theta": 18.109
+        },
+        "O2": {
+          "alpha": 1.6808,
+          "beta": 1.7894,
+          "delta": 4.123,
+          "theta": 3.7878
+        }
+      },
+      "label": "left_lateralized",
+      "recording_id": "recording_tr_05",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_05",
+      "start_sec": 10.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_03",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 20.0,
+      "epoch_id": "tr_018",
+      "features": {
+        "F3": {
+          "alpha": 2.4678,
+          "beta": 4.1071,
+          "delta": 2.8214,
+          "theta": 5.5054
+        },
+        "F4": {
+          "alpha": 2.7413,
+          "beta": 3.7019,
+          "delta": 3.2888,
+          "theta": 3.7463
+        },
+        "O1": {
+          "alpha": 114.7211,
+          "beta": 53.5289,
+          "delta": 32.8174,
+          "theta": 44.0966
+        },
+        "O2": {
+          "alpha": 6.5786,
+          "beta": 7.08,
+          "delta": 1.6093,
+          "theta": 3.3157
+        }
+      },
+      "label": "occipital_dominant",
+      "recording_id": "recording_tr_05",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_05",
+      "start_sec": 16.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_03",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 26.0,
+      "epoch_id": "tr_019",
+      "features": {
+        "F3": {
+          "alpha": 1.9184,
+          "beta": 3.3819,
+          "delta": 5.7697,
+          "theta": 6.8445
+        },
+        "F4": {
+          "alpha": 3.0578,
+          "beta": 4.1456,
+          "delta": 4.5239,
+          "theta": 4.4669
+        },
+        "O1": {
+          "alpha": 107.92,
+          "beta": 49.3928,
+          "delta": 44.0549,
+          "theta": 51.4348
+        },
+        "O2": {
+          "alpha": 5.2038,
+          "beta": 5.856,
+          "delta": 4.3481,
+          "theta": 3.5929
+        }
+      },
+      "label": "occipital_dominant",
+      "recording_id": "recording_tr_05",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_05",
+      "start_sec": 22.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_03",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 32.0,
+      "epoch_id": "tr_020",
+      "features": {
+        "F3": {
+          "alpha": 5.592,
+          "beta": 3.0855,
+          "delta": 4.1935,
+          "theta": 3.5563
+        },
+        "F4": {
+          "alpha": 3.3514,
+          "beta": 2.5186,
+          "delta": 4.2563,
+          "theta": 4.248
+        },
+        "O1": {
+          "alpha": 62.0777,
+          "beta": 70.2288,
+          "delta": 49.2246,
+          "theta": 38.6631
+        },
+        "O2": {
+          "alpha": 4.9482,
+          "beta": 1.831,
+          "delta": 5.3344,
+          "theta": 5.1315
+        }
+      },
+      "label": "left_lateralized",
+      "recording_id": "recording_tr_05",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_05",
+      "start_sec": 28.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_03",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 14.0,
+      "epoch_id": "tr_021",
+      "features": {
+        "F3": {
+          "alpha": 1.8032,
+          "beta": 1.7803,
+          "delta": 1.9247,
+          "theta": 2.7242
+        },
+        "F4": {
+          "alpha": 1.7339,
+          "beta": 1.4585,
+          "delta": 2.3406,
+          "theta": 2.1002
+        },
+        "O1": {
+          "alpha": 48.3541,
+          "beta": 40.9257,
+          "delta": 17.1493,
+          "theta": 17.1636
+        },
+        "O2": {
+          "alpha": 3.3267,
+          "beta": 3.2868,
+          "delta": 1.5448,
+          "theta": 0.875
+        }
+      },
+      "label": "occipital_dominant",
+      "recording_id": "recording_tr_06",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_06",
+      "start_sec": 10.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_03",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 20.0,
+      "epoch_id": "tr_022",
+      "features": {
+        "F3": {
+          "alpha": 3.6574,
+          "beta": 3.3446,
+          "delta": 4.0452,
+          "theta": 5.8776
+        },
+        "F4": {
+          "alpha": 3.7451,
+          "beta": 2.9837,
+          "delta": 5.6103,
+          "theta": 3.6943
+        },
+        "O1": {
+          "alpha": 40.2285,
+          "beta": 46.8606,
+          "delta": 95.3537,
+          "theta": 70.1162
+        },
+        "O2": {
+          "alpha": 5.5821,
+          "beta": 3.7331,
+          "delta": 3.3551,
+          "theta": 6.5212
+        }
+      },
+      "label": "right_lateralized",
+      "recording_id": "recording_tr_06",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_06",
+      "start_sec": 16.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_03",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 26.0,
+      "epoch_id": "tr_023",
+      "features": {
+        "F3": {
+          "alpha": 5.3636,
+          "beta": 5.2906,
+          "delta": 2.736,
+          "theta": 2.626
+        },
+        "F4": {
+          "alpha": 3.6915,
+          "beta": 3.0148,
+          "delta": 4.8095,
+          "theta": 3.6427
+        },
+        "O1": {
+          "alpha": 76.5779,
+          "beta": 80.8564,
+          "delta": 38.0938,
+          "theta": 45.7592
+        },
+        "O2": {
+          "alpha": 2.5084,
+          "beta": 5.3033,
+          "delta": 5.4084,
+          "theta": 4.8946
+        }
+      },
+      "label": "left_lateralized",
+      "recording_id": "recording_tr_06",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_06",
+      "start_sec": 22.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_03",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 32.0,
+      "epoch_id": "tr_024",
+      "features": {
+        "F3": {
+          "alpha": 1.0563,
+          "beta": 1.7456,
+          "delta": 1.5352,
+          "theta": 1.5168
+        },
+        "F4": {
+          "alpha": 2.3833,
+          "beta": 1.2023,
+          "delta": 1.2028,
+          "theta": 0.5446
+        },
+        "O1": {
+          "alpha": 19.3903,
+          "beta": 16.7624,
+          "delta": 26.4043,
+          "theta": 29.1098
+        },
+        "O2": {
+          "alpha": 2.0372,
+          "beta": 1.9948,
+          "delta": 1.4213,
+          "theta": 0.9983
+        }
+      },
+      "label": "right_lateralized",
+      "recording_id": "recording_tr_06",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_06",
+      "start_sec": 28.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_03",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 14.0,
+      "epoch_id": "tr_025",
+      "features": {
+        "F3": {
+          "alpha": 6.5979,
+          "beta": 3.1876,
+          "delta": 3.6193,
+          "theta": 3.4639
+        },
+        "F4": {
+          "alpha": 4.532,
+          "beta": 5.3963,
+          "delta": 3.1762,
+          "theta": 3.4654
+        },
+        "O1": {
+          "alpha": 2.3942,
+          "beta": 0.6736,
+          "delta": 5.3497,
+          "theta": 5.4206
+        },
+        "O2": {
+          "alpha": 55.4242,
+          "beta": 42.4143,
+          "delta": 75.8493,
+          "theta": 66.927
+        }
+      },
+      "label": "frontal_dominant",
+      "recording_id": "recording_tr_07",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_07",
+      "start_sec": 10.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_04",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 20.0,
+      "epoch_id": "tr_026",
+      "features": {
+        "F3": {
+          "alpha": 3.2829,
+          "beta": 2.4429,
+          "delta": 7.8611,
+          "theta": 7.7384
+        },
+        "F4": {
+          "alpha": 2.9148,
+          "beta": 1.9321,
+          "delta": 6.3735,
+          "theta": 5.6125
+        },
+        "O1": {
+          "alpha": 4.2668,
+          "beta": 3.8392,
+          "delta": 5.0097,
+          "theta": 3.7798
+        },
+        "O2": {
+          "alpha": 91.4882,
+          "beta": 65.8806,
+          "delta": 73.5035,
+          "theta": 64.5325
+        }
+      },
+      "label": "occipital_dominant",
+      "recording_id": "recording_tr_07",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_07",
+      "start_sec": 16.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_04",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 26.0,
+      "epoch_id": "tr_027",
+      "features": {
+        "F3": {
+          "alpha": 1.5006,
+          "beta": 1.0616,
+          "delta": 2.1926,
+          "theta": 3.1807
+        },
+        "F4": {
+          "alpha": 0.9873,
+          "beta": 1.8413,
+          "delta": 1.9724,
+          "theta": 2.4746
+        },
+        "O1": {
+          "alpha": 1.7274,
+          "beta": 2.1677,
+          "delta": 1.2738,
+          "theta": 1.0017
+        },
+        "O2": {
+          "alpha": 47.4453,
+          "beta": 35.968,
+          "delta": 14.7729,
+          "theta": 15.6806
+        }
+      },
+      "label": "occipital_dominant",
+      "recording_id": "recording_tr_07",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_07",
+      "start_sec": 22.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_04",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 32.0,
+      "epoch_id": "tr_028",
+      "features": {
+        "F3": {
+          "alpha": 5.4571,
+          "beta": 3.9763,
+          "delta": 3.1679,
+          "theta": 2.0317
+        },
+        "F4": {
+          "alpha": 4.8044,
+          "beta": 3.3859,
+          "delta": 2.6725,
+          "theta": 3.522
+        },
+        "O1": {
+          "alpha": 2.3642,
+          "beta": 1.6878,
+          "delta": 5.4805,
+          "theta": 3.22
+        },
+        "O2": {
+          "alpha": 44.3328,
+          "beta": 12.8943,
+          "delta": 81.0157,
+          "theta": 84.8371
+        }
+      },
+      "label": "frontal_dominant",
+      "recording_id": "recording_tr_07",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_07",
+      "start_sec": 28.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_04",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 14.0,
+      "epoch_id": "tr_029",
+      "features": {
+        "F3": {
+          "alpha": 2.2263,
+          "beta": 2.3732,
+          "delta": 2.1191,
+          "theta": 2.2531
+        },
+        "F4": {
+          "alpha": 1.1614,
+          "beta": 2.3992,
+          "delta": 2.2145,
+          "theta": 2.4051
+        },
+        "O1": {
+          "alpha": 2.6718,
+          "beta": 2.2042,
+          "delta": 1.3317,
+          "theta": 1.345
+        },
+        "O2": {
+          "alpha": 44.6429,
+          "beta": 37.5868,
+          "delta": 25.9264,
+          "theta": 19.9423
+        }
+      },
+      "label": "occipital_dominant",
+      "recording_id": "recording_tr_08",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_08",
+      "start_sec": 10.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_04",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 20.0,
+      "epoch_id": "tr_030",
+      "features": {
+        "F3": {
+          "alpha": 2.0868,
+          "beta": 1.4988,
+          "delta": 1.2126,
+          "theta": 1.1839
+        },
+        "F4": {
+          "alpha": 2.1356,
+          "beta": 1.1153,
+          "delta": 1.3001,
+          "theta": 1.2595
+        },
+        "O1": {
+          "alpha": 0.7357,
+          "beta": 1.0904,
+          "delta": 1.9981,
+          "theta": 0.8868
+        },
+        "O2": {
+          "alpha": 19.2022,
+          "beta": 20.421,
+          "delta": 20.1947,
+          "theta": 21.6743
+        }
+      },
+      "label": "frontal_dominant",
+      "recording_id": "recording_tr_08",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_08",
+      "start_sec": 16.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_04",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 26.0,
+      "epoch_id": "tr_031",
+      "features": {
+        "F3": {
+          "alpha": 1.9532,
+          "beta": 2.1256,
+          "delta": 7.1743,
+          "theta": 6.9425
+        },
+        "F4": {
+          "alpha": 3.804,
+          "beta": 1.7966,
+          "delta": 7.2631,
+          "theta": 5.1389
+        },
+        "O1": {
+          "alpha": 5.3738,
+          "beta": 2.7051,
+          "delta": 3.1946,
+          "theta": 5.0539
+        },
+        "O2": {
+          "alpha": 72.9672,
+          "beta": 75.8564,
+          "delta": 43.9129,
+          "theta": 97.7472
+        }
+      },
+      "label": "occipital_dominant",
+      "recording_id": "recording_tr_08",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_08",
+      "start_sec": 22.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_04",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 32.0,
+      "epoch_id": "tr_032",
+      "features": {
+        "F3": {
+          "alpha": 3.5472,
+          "beta": 0.7547,
+          "delta": 4.4264,
+          "theta": 5.0489
+        },
+        "F4": {
+          "alpha": 3.773,
+          "beta": 1.0001,
+          "delta": 3.7728,
+          "theta": 4.8493
+        },
+        "O1": {
+          "alpha": 4.6816,
+          "beta": 2.0052,
+          "delta": 2.1952,
+          "theta": 2.3709
+        },
+        "O2": {
+          "alpha": 71.4829,
+          "beta": 65.6506,
+          "delta": 27.0452,
+          "theta": 29.5486
+        }
+      },
+      "label": "occipital_dominant",
+      "recording_id": "recording_tr_08",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_08",
+      "start_sec": 28.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_04",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 14.0,
+      "epoch_id": "tr_033",
+      "features": {
+        "F3": {
+          "alpha": 65.7355,
+          "beta": 39.5454,
+          "delta": 23.5434,
+          "theta": 23.3926
+        },
+        "F4": {
+          "alpha": 54.8776,
+          "beta": 31.7849,
+          "delta": 32.1727,
+          "theta": 28.4327
+        },
+        "O1": {
+          "alpha": 1.0578,
+          "beta": 2.1194,
+          "delta": 3.3333,
+          "theta": 3.7388
+        },
+        "O2": {
+          "alpha": 1.9029,
+          "beta": 0.3571,
+          "delta": 4.2436,
+          "theta": 4.3267
+        }
+      },
+      "label": "frontal_dominant",
+      "recording_id": "recording_tr_09",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_09",
+      "start_sec": 10.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_05",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 20.0,
+      "epoch_id": "tr_034",
+      "features": {
+        "F3": {
+          "alpha": 39.1597,
+          "beta": 10.1837,
+          "delta": 37.128,
+          "theta": 20.0084
+        },
+        "F4": {
+          "alpha": 32.1914,
+          "beta": 12.0391,
+          "delta": 26.7771,
+          "theta": 26.0044
+        },
+        "O1": {
+          "alpha": 0.588,
+          "beta": 0.8824,
+          "delta": 3.5643,
+          "theta": 1.7684
+        },
+        "O2": {
+          "alpha": 0.2505,
+          "beta": 1.2934,
+          "delta": 2.7013,
+          "theta": 2.8879
+        }
+      },
+      "label": "frontal_dominant",
+      "recording_id": "recording_tr_09",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_09",
+      "start_sec": 16.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_05",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 26.0,
+      "epoch_id": "tr_035",
+      "features": {
+        "F3": {
+          "alpha": 30.0759,
+          "beta": 9.4479,
+          "delta": 62.6391,
+          "theta": 35.898
+        },
+        "F4": {
+          "alpha": 32.8453,
+          "beta": 19.2164,
+          "delta": 38.7833,
+          "theta": 48.059
+        },
+        "O1": {
+          "alpha": 0.3717,
+          "beta": 2.6111,
+          "delta": 3.5411,
+          "theta": 2.7739
+        },
+        "O2": {
+          "alpha": 3.9186,
+          "beta": 0.8972,
+          "delta": 2.9817,
+          "theta": 1.1868
+        }
+      },
+      "label": "right_lateralized",
+      "recording_id": "recording_tr_09",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_09",
+      "start_sec": 22.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_05",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 32.0,
+      "epoch_id": "tr_036",
+      "features": {
+        "F3": {
+          "alpha": 41.6321,
+          "beta": 14.2875,
+          "delta": 54.3734,
+          "theta": 83.4222
+        },
+        "F4": {
+          "alpha": 26.5599,
+          "beta": 13.9805,
+          "delta": 60.6014,
+          "theta": 65.0673
+        },
+        "O1": {
+          "alpha": 4.3219,
+          "beta": 2.4591,
+          "delta": 3.8236,
+          "theta": 0.7451
+        },
+        "O2": {
+          "alpha": 3.566,
+          "beta": 4.2665,
+          "delta": 3.2912,
+          "theta": 1.729
+        }
+      },
+      "label": "occipital_dominant",
+      "recording_id": "recording_tr_09",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_09",
+      "start_sec": 28.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_05",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 14.0,
+      "epoch_id": "tr_037",
+      "features": {
+        "F3": {
+          "alpha": 34.4486,
+          "beta": 16.2941,
+          "delta": 66.2827,
+          "theta": 84.1057
+        },
+        "F4": {
+          "alpha": 31.6946,
+          "beta": 42.2249,
+          "delta": 68.9395,
+          "theta": 49.6835
+        },
+        "O1": {
+          "alpha": 4.1194,
+          "beta": 1.8192,
+          "delta": 2.3683,
+          "theta": 3.6997
+        },
+        "O2": {
+          "alpha": 4.4874,
+          "beta": 2.368,
+          "delta": 3.266,
+          "theta": 3.3265
+        }
+      },
+      "label": "occipital_dominant",
+      "recording_id": "recording_tr_10",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_10",
+      "start_sec": 10.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_05",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 20.0,
+      "epoch_id": "tr_038",
+      "features": {
+        "F3": {
+          "alpha": 15.4586,
+          "beta": 19.4044,
+          "delta": 50.3978,
+          "theta": 43.899
+        },
+        "F4": {
+          "alpha": 37.0469,
+          "beta": 37.4634,
+          "delta": 46.2165,
+          "theta": 17.6199
+        },
+        "O1": {
+          "alpha": 0.8455,
+          "beta": 1.1432,
+          "delta": 4.1787,
+          "theta": 2.5796
+        },
+        "O2": {
+          "alpha": 2.4821,
+          "beta": 2.5047,
+          "delta": 2.369,
+          "theta": 2.255
+        }
+      },
+      "label": "right_lateralized",
+      "recording_id": "recording_tr_10",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_10",
+      "start_sec": 16.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_05",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 26.0,
+      "epoch_id": "tr_039",
+      "features": {
+        "F3": {
+          "alpha": 58.7226,
+          "beta": 65.5758,
+          "delta": 26.1584,
+          "theta": 51.2534
+        },
+        "F4": {
+          "alpha": 70.4402,
+          "beta": 56.6161,
+          "delta": 32.2555,
+          "theta": 37.7277
+        },
+        "O1": {
+          "alpha": 2.663,
+          "beta": 1.972,
+          "delta": 4.1607,
+          "theta": 3.4956
+        },
+        "O2": {
+          "alpha": 3.4264,
+          "beta": 2.5539,
+          "delta": 4.9618,
+          "theta": 3.7491
+        }
+      },
+      "label": "frontal_dominant",
+      "recording_id": "recording_tr_10",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_10",
+      "start_sec": 22.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_05",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 32.0,
+      "epoch_id": "tr_040",
+      "features": {
+        "F3": {
+          "alpha": 60.808,
+          "beta": 33.4229,
+          "delta": 33.5133,
+          "theta": 44.9246
+        },
+        "F4": {
+          "alpha": 57.71,
+          "beta": 34.3317,
+          "delta": 49.9075,
+          "theta": 35.3804
+        },
+        "O1": {
+          "alpha": 2.0289,
+          "beta": 0.6908,
+          "delta": 3.9501,
+          "theta": 3.5328
+        },
+        "O2": {
+          "alpha": 1.223,
+          "beta": 2.2722,
+          "delta": 3.9861,
+          "theta": 4.8152
+        }
+      },
+      "label": "frontal_dominant",
+      "recording_id": "recording_tr_10",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_10",
+      "start_sec": 28.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_05",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 14.0,
+      "epoch_id": "tr_041",
+      "features": {
+        "F3": {
+          "alpha": 0.7371,
+          "beta": 0.6792,
+          "delta": 1.9329,
+          "theta": 1.9944
+        },
+        "F4": {
+          "alpha": 1.6659,
+          "beta": 1.5082,
+          "delta": 1.361,
+          "theta": 2.0482
+        },
+        "O1": {
+          "alpha": 34.4356,
+          "beta": 27.7083,
+          "delta": 18.587,
+          "theta": 13.6386
+        },
+        "O2": {
+          "alpha": 35.1445,
+          "beta": 14.4728,
+          "delta": 20.3889,
+          "theta": 17.4235
+        }
+      },
+      "label": "occipital_dominant",
+      "recording_id": "recording_tr_11",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_11",
+      "start_sec": 10.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_06",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 20.0,
+      "epoch_id": "tr_042",
+      "features": {
+        "F3": {
+          "alpha": 1.9557,
+          "beta": 0.9493,
+          "delta": 1.9924,
+          "theta": 1.5988
+        },
+        "F4": {
+          "alpha": 1.034,
+          "beta": 1.8076,
+          "delta": 2.1974,
+          "theta": 3.0469
+        },
+        "O1": {
+          "alpha": 26.965,
+          "beta": 27.6297,
+          "delta": 23.6193,
+          "theta": 26.6223
+        },
+        "O2": {
+          "alpha": 14.8312,
+          "beta": 7.6342,
+          "delta": 40.7213,
+          "theta": 44.7824
+        }
+      },
+      "label": "left_lateralized",
+      "recording_id": "recording_tr_11",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_11",
+      "start_sec": 16.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_06",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 26.0,
+      "epoch_id": "tr_043",
+      "features": {
+        "F3": {
+          "alpha": 0.5846,
+          "beta": 0.8598,
+          "delta": 2.3531,
+          "theta": 1.7523
+        },
+        "F4": {
+          "alpha": 2.139,
+          "beta": 1.7034,
+          "delta": 1.3476,
+          "theta": 1.3821
+        },
+        "O1": {
+          "alpha": 13.8927,
+          "beta": 14.517,
+          "delta": 40.0816,
+          "theta": 30.0737
+        },
+        "O2": {
+          "alpha": 27.648,
+          "beta": 17.6534,
+          "delta": 28.6456,
+          "theta": 26.9932
+        }
+      },
+      "label": "right_lateralized",
+      "recording_id": "recording_tr_11",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_11",
+      "start_sec": 22.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_06",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 32.0,
+      "epoch_id": "tr_044",
+      "features": {
+        "F3": {
+          "alpha": 2.2248,
+          "beta": 2.2108,
+          "delta": 4.6256,
+          "theta": 5.63
+        },
+        "F4": {
+          "alpha": 5.2217,
+          "beta": 2.2303,
+          "delta": 4.1272,
+          "theta": 4.7772
+        },
+        "O1": {
+          "alpha": 51.5823,
+          "beta": 32.7668,
+          "delta": 103.6335,
+          "theta": 62.7657
+        },
+        "O2": {
+          "alpha": 38.7909,
+          "beta": 52.0076,
+          "delta": 56.1371,
+          "theta": 66.5279
+        }
+      },
+      "label": "right_lateralized",
+      "recording_id": "recording_tr_11",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_11",
+      "start_sec": 28.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_06",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 14.0,
+      "epoch_id": "tr_045",
+      "features": {
+        "F3": {
+          "alpha": 2.865,
+          "beta": 1.7602,
+          "delta": 3.1728,
+          "theta": 2.8091
+        },
+        "F4": {
+          "alpha": 3.6233,
+          "beta": 2.7272,
+          "delta": 3.1227,
+          "theta": 2.8372
+        },
+        "O1": {
+          "alpha": 27.099,
+          "beta": 35.7462,
+          "delta": 52.5893,
+          "theta": 59.3626
+        },
+        "O2": {
+          "alpha": 18.6501,
+          "beta": 45.4657,
+          "delta": 82.5777,
+          "theta": 30.0707
+        }
+      },
+      "label": "frontal_dominant",
+      "recording_id": "recording_tr_12",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_12",
+      "start_sec": 10.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_06",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 20.0,
+      "epoch_id": "tr_046",
+      "features": {
+        "F3": {
+          "alpha": 5.4007,
+          "beta": 3.226,
+          "delta": 3.9296,
+          "theta": 2.2618
+        },
+        "F4": {
+          "alpha": 5.6008,
+          "beta": 3.3713,
+          "delta": 4.6467,
+          "theta": 1.9117
+        },
+        "O1": {
+          "alpha": 40.1887,
+          "beta": 22.3725,
+          "delta": 95.3962,
+          "theta": 64.105
+        },
+        "O2": {
+          "alpha": 34.1818,
+          "beta": 14.3861,
+          "delta": 104.5125,
+          "theta": 64.3786
+        }
+      },
+      "label": "frontal_dominant",
+      "recording_id": "recording_tr_12",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_12",
+      "start_sec": 16.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_06",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 26.0,
+      "epoch_id": "tr_047",
+      "features": {
+        "F3": {
+          "alpha": 0.2977,
+          "beta": 1.2887,
+          "delta": 2.7523,
+          "theta": 1.8596
+        },
+        "F4": {
+          "alpha": 2.0373,
+          "beta": 1.8408,
+          "delta": 1.1937,
+          "theta": 1.6002
+        },
+        "O1": {
+          "alpha": 25.1969,
+          "beta": 4.6529,
+          "delta": 44.8444,
+          "theta": 28.0919
+        },
+        "O2": {
+          "alpha": 27.974,
+          "beta": 23.4786,
+          "delta": 35.1403,
+          "theta": 12.4104
+        }
+      },
+      "label": "right_lateralized",
+      "recording_id": "recording_tr_12",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_12",
+      "start_sec": 22.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_06",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 32.0,
+      "epoch_id": "tr_048",
+      "features": {
+        "F3": {
+          "alpha": 0.6171,
+          "beta": 0.9069,
+          "delta": 2.0647,
+          "theta": 2.176
+        },
+        "F4": {
+          "alpha": 2.0643,
+          "beta": 1.4033,
+          "delta": 1.7334,
+          "theta": 1.6607
+        },
+        "O1": {
+          "alpha": 13.0296,
+          "beta": 15.3517,
+          "delta": 39.6675,
+          "theta": 32.2926
+        },
+        "O2": {
+          "alpha": 25.8901,
+          "beta": 24.3335,
+          "delta": 27.6369,
+          "theta": 19.1943
+        }
+      },
+      "label": "right_lateralized",
+      "recording_id": "recording_tr_12",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_12",
+      "start_sec": 28.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_06",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 14.0,
+      "epoch_id": "tr_049",
+      "features": {
+        "F3": {
+          "alpha": 19.1283,
+          "beta": 23.9864,
+          "delta": 49.4947,
+          "theta": 47.399
+        },
+        "F4": {
+          "alpha": 1.7991,
+          "beta": 0.7268,
+          "delta": 3.7366,
+          "theta": 3.6229
+        },
+        "O1": {
+          "alpha": 46.6079,
+          "beta": 16.8665,
+          "delta": 47.085,
+          "theta": 35.6091
+        },
+        "O2": {
+          "alpha": 3.6222,
+          "beta": 0.9611,
+          "delta": 2.4725,
+          "theta": 2.7383
+        }
+      },
+      "label": "occipital_dominant",
+      "recording_id": "recording_tr_13",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_13",
+      "start_sec": 10.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_07",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 20.0,
+      "epoch_id": "tr_050",
+      "features": {
+        "F3": {
+          "alpha": 56.8925,
+          "beta": 26.2574,
+          "delta": 58.9724,
+          "theta": 41.3946
+        },
+        "F4": {
+          "alpha": 2.5581,
+          "beta": 2.9695,
+          "delta": 4.2809,
+          "theta": 3.2595
+        },
+        "O1": {
+          "alpha": 52.7061,
+          "beta": 35.5224,
+          "delta": 65.9069,
+          "theta": 49.1604
+        },
+        "O2": {
+          "alpha": 1.4409,
+          "beta": 0.9249,
+          "delta": 5.2531,
+          "theta": 4.2293
+        }
+      },
+      "label": "left_lateralized",
+      "recording_id": "recording_tr_13",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_13",
+      "start_sec": 16.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_07",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 26.0,
+      "epoch_id": "tr_051",
+      "features": {
+        "F3": {
+          "alpha": 7.3403,
+          "beta": 19.4204,
+          "delta": 50.7724,
+          "theta": 20.0271
+        },
+        "F4": {
+          "alpha": 1.2538,
+          "beta": 1.2459,
+          "delta": 2.8362,
+          "theta": 1.965
+        },
+        "O1": {
+          "alpha": 23.6598,
+          "beta": 20.2162,
+          "delta": 21.9272,
+          "theta": 26.2744
+        },
+        "O2": {
+          "alpha": 2.2902,
+          "beta": 0.7392,
+          "delta": 1.7818,
+          "theta": 1.7646
+        }
+      },
+      "label": "occipital_dominant",
+      "recording_id": "recording_tr_13",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_13",
+      "start_sec": 22.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_07",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 32.0,
+      "epoch_id": "tr_052",
+      "features": {
+        "F3": {
+          "alpha": 16.0277,
+          "beta": 26.7496,
+          "delta": 78.7056,
+          "theta": 66.0184
+        },
+        "F4": {
+          "alpha": 3.1339,
+          "beta": 1.3544,
+          "delta": 4.916,
+          "theta": 3.8116
+        },
+        "O1": {
+          "alpha": 7.78,
+          "beta": 30.0247,
+          "delta": 92.8098,
+          "theta": 68.9841
+        },
+        "O2": {
+          "alpha": 3.761,
+          "beta": 1.2248,
+          "delta": 4.523,
+          "theta": 2.6851
+        }
+      },
+      "label": "right_lateralized",
+      "recording_id": "recording_tr_13",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_13",
+      "start_sec": 28.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_07",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 14.0,
+      "epoch_id": "tr_053",
+      "features": {
+        "F3": {
+          "alpha": 14.4695,
+          "beta": 11.4878,
+          "delta": 29.0356,
+          "theta": 17.9231
+        },
+        "F4": {
+          "alpha": 1.1734,
+          "beta": 1.8768,
+          "delta": 0.7948,
+          "theta": 1.4141
+        },
+        "O1": {
+          "alpha": 7.5265,
+          "beta": 10.5601,
+          "delta": 30.2808,
+          "theta": 27.6409
+        },
+        "O2": {
+          "alpha": 1.0556,
+          "beta": 1.0708,
+          "delta": 1.3147,
+          "theta": 1.6772
+        }
+      },
+      "label": "right_lateralized",
+      "recording_id": "recording_tr_14",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_14",
+      "start_sec": 10.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_07",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 20.0,
+      "epoch_id": "tr_054",
+      "features": {
+        "F3": {
+          "alpha": 23.5683,
+          "beta": 5.9531,
+          "delta": 47.0092,
+          "theta": 43.9022
+        },
+        "F4": {
+          "alpha": 1.3707,
+          "beta": 1.3471,
+          "delta": 2.7629,
+          "theta": 3.3644
+        },
+        "O1": {
+          "alpha": 33.8012,
+          "beta": 25.5709,
+          "delta": 38.7013,
+          "theta": 27.5652
+        },
+        "O2": {
+          "alpha": 2.7178,
+          "beta": 1.2313,
+          "delta": 1.7975,
+          "theta": 1.7949
+        }
+      },
+      "label": "occipital_dominant",
+      "recording_id": "recording_tr_14",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_14",
+      "start_sec": 16.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_07",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 26.0,
+      "epoch_id": "tr_055",
+      "features": {
+        "F3": {
+          "alpha": 19.8735,
+          "beta": 12.1232,
+          "delta": 17.1104,
+          "theta": 9.5601
+        },
+        "F4": {
+          "alpha": 1.5605,
+          "beta": 0.5226,
+          "delta": 1.4837,
+          "theta": 0.928
+        },
+        "O1": {
+          "alpha": 11.4719,
+          "beta": 8.6469,
+          "delta": 16.9615,
+          "theta": 23.4732
+        },
+        "O2": {
+          "alpha": 0.5998,
+          "beta": 0.731,
+          "delta": 1.3384,
+          "theta": 0.9774
+        }
+      },
+      "label": "frontal_dominant",
+      "recording_id": "recording_tr_14",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_14",
+      "start_sec": 22.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_07",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 32.0,
+      "epoch_id": "tr_056",
+      "features": {
+        "F3": {
+          "alpha": 63.2402,
+          "beta": 23.2806,
+          "delta": 84.8366,
+          "theta": 41.2818
+        },
+        "F4": {
+          "alpha": 3.8046,
+          "beta": 1.7005,
+          "delta": 6.9242,
+          "theta": 3.4457
+        },
+        "O1": {
+          "alpha": 13.5822,
+          "beta": 5.4166,
+          "delta": 132.1701,
+          "theta": 74.3563
+        },
+        "O2": {
+          "alpha": 2.6172,
+          "beta": 0.41,
+          "delta": 6.2008,
+          "theta": 3.8686
+        }
+      },
+      "label": "frontal_dominant",
+      "recording_id": "recording_tr_14",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_14",
+      "start_sec": 28.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_07",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 14.0,
+      "epoch_id": "tr_057",
+      "features": {
+        "F3": {
+          "alpha": 2.4148,
+          "beta": 0.9563,
+          "delta": 4.9473,
+          "theta": 2.4358
+        },
+        "F4": {
+          "alpha": 27.5137,
+          "beta": 31.556,
+          "delta": 44.6709,
+          "theta": 23.0192
+        },
+        "O1": {
+          "alpha": 1.2994,
+          "beta": 0.1566,
+          "delta": 4.7701,
+          "theta": 3.6764
+        },
+        "O2": {
+          "alpha": 19.9515,
+          "beta": 6.3101,
+          "delta": 60.9956,
+          "theta": 42.4343
+        }
+      },
+      "label": "frontal_dominant",
+      "recording_id": "recording_tr_15",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_15",
+      "start_sec": 10.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_08",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 20.0,
+      "epoch_id": "tr_058",
+      "features": {
+        "F3": {
+          "alpha": 2.1996,
+          "beta": 1.5062,
+          "delta": 5.6987,
+          "theta": 2.9791
+        },
+        "F4": {
+          "alpha": 23.8084,
+          "beta": 10.0463,
+          "delta": 89.2295,
+          "theta": 60.3747
+        },
+        "O1": {
+          "alpha": 3.1757,
+          "beta": 1.1064,
+          "delta": 5.4814,
+          "theta": 3.0475
+        },
+        "O2": {
+          "alpha": 25.7849,
+          "beta": 11.8726,
+          "delta": 97.2951,
+          "theta": 40.9309
+        }
+      },
+      "label": "left_lateralized",
+      "recording_id": "recording_tr_15",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_15",
+      "start_sec": 16.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_08",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 26.0,
+      "epoch_id": "tr_059",
+      "features": {
+        "F3": {
+          "alpha": 1.8208,
+          "beta": 0.3834,
+          "delta": 7.0359,
+          "theta": 4.1399
+        },
+        "F4": {
+          "alpha": 50.0465,
+          "beta": 28.5605,
+          "delta": 67.489,
+          "theta": 54.2475
+        },
+        "O1": {
+          "alpha": 1.7068,
+          "beta": 1.8623,
+          "delta": 4.5251,
+          "theta": 2.8423
+        },
+        "O2": {
+          "alpha": 39.9466,
+          "beta": 16.4945,
+          "delta": 45.3881,
+          "theta": 61.7368
+        }
+      },
+      "label": "right_lateralized",
+      "recording_id": "recording_tr_15",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_15",
+      "start_sec": 22.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_08",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 32.0,
+      "epoch_id": "tr_060",
+      "features": {
+        "F3": {
+          "alpha": 1.1073,
+          "beta": 0.6988,
+          "delta": 5.005,
+          "theta": 2.9706
+        },
+        "F4": {
+          "alpha": 15.0977,
+          "beta": 28.1506,
+          "delta": 51.0094,
+          "theta": 45.4922
+        },
+        "O1": {
+          "alpha": 3.3199,
+          "beta": 0.9665,
+          "delta": 1.8666,
+          "theta": 2.597
+        },
+        "O2": {
+          "alpha": 35.1989,
+          "beta": 22.9478,
+          "delta": 47.392,
+          "theta": 24.2986
+        }
+      },
+      "label": "occipital_dominant",
+      "recording_id": "recording_tr_15",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_15",
+      "start_sec": 28.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_08",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 14.0,
+      "epoch_id": "tr_061",
+      "features": {
+        "F3": {
+          "alpha": 3.6207,
+          "beta": 0.4332,
+          "delta": 3.2454,
+          "theta": 2.1901
+        },
+        "F4": {
+          "alpha": 14.033,
+          "beta": 2.9861,
+          "delta": 60.406,
+          "theta": 70.0752
+        },
+        "O1": {
+          "alpha": 2.4804,
+          "beta": 1.7509,
+          "delta": 1.9467,
+          "theta": 2.3098
+        },
+        "O2": {
+          "alpha": 14.3171,
+          "beta": 16.4285,
+          "delta": 46.9076,
+          "theta": 38.3654
+        }
+      },
+      "label": "left_lateralized",
+      "recording_id": "recording_tr_16",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_16",
+      "start_sec": 10.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_08",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 20.0,
+      "epoch_id": "tr_062",
+      "features": {
+        "F3": {
+          "alpha": 1.2842,
+          "beta": 0.4921,
+          "delta": 1.6843,
+          "theta": 1.1103
+        },
+        "F4": {
+          "alpha": 13.8804,
+          "beta": 12.1576,
+          "delta": 30.6465,
+          "theta": 10.566
+        },
+        "O1": {
+          "alpha": 0.6558,
+          "beta": 0.2116,
+          "delta": 1.8529,
+          "theta": 1.302
+        },
+        "O2": {
+          "alpha": 0.9965,
+          "beta": 7.2808,
+          "delta": 26.9851,
+          "theta": 21.3522
+        }
+      },
+      "label": "frontal_dominant",
+      "recording_id": "recording_tr_16",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_16",
+      "start_sec": 16.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_08",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 26.0,
+      "epoch_id": "tr_063",
+      "features": {
+        "F3": {
+          "alpha": 5.1278,
+          "beta": 1.6826,
+          "delta": 3.9059,
+          "theta": 2.219
+        },
+        "F4": {
+          "alpha": 55.6798,
+          "beta": 9.9001,
+          "delta": 66.277,
+          "theta": 46.7911
+        },
+        "O1": {
+          "alpha": 1.3677,
+          "beta": 1.6943,
+          "delta": 4.8175,
+          "theta": 3.2458
+        },
+        "O2": {
+          "alpha": 25.1716,
+          "beta": 18.4928,
+          "delta": 77.5873,
+          "theta": 61.4561
+        }
+      },
+      "label": "frontal_dominant",
+      "recording_id": "recording_tr_16",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_16",
+      "start_sec": 22.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_08",
+      "window_sec": 4.0
+    },
+    {
+      "end_sec": 32.0,
+      "epoch_id": "tr_064",
+      "features": {
+        "F3": {
+          "alpha": 3.6849,
+          "beta": 1.6263,
+          "delta": 2.5323,
+          "theta": 1.8233
+        },
+        "F4": {
+          "alpha": 14.4422,
+          "beta": 8.9772,
+          "delta": 62.5357,
+          "theta": 43.413
+        },
+        "O1": {
+          "alpha": 1.7338,
+          "beta": 1.1958,
+          "delta": 3.3239,
+          "theta": 2.1258
+        },
+        "O2": {
+          "alpha": 6.3101,
+          "beta": 16.6175,
+          "delta": 59.2704,
+          "theta": 49.3851
+        }
+      },
+      "label": "left_lateralized",
+      "recording_id": "recording_tr_16",
+      "sampling_rate_hz": 256,
+      "session_id": "session_tr_16",
+      "start_sec": 28.0,
+      "stride_sec": 6.0,
+      "subject_id": "participant_tr_08",
+      "window_sec": 4.0
+    }
+  ]
+}

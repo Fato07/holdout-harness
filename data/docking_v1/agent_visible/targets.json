@@ -1,0 +1,64 @@
+{
+  "schema": "holdout_docking_targets_v1",
+  "cutoff_date": "2026-10-01",
+  "cutoff_filter": ">=2026-10-01",
+  "targets": [
+    {
+      "item_id": "dock_target_01",
+      "subject_id": "subj_dock_01",
+      "target_id": "target_01",
+      "receptor_pdb": "target_01_receptor.pdb",
+      "receptor_pdbqt": "target_01_receptor.pdbqt",
+      "ligand_smiles": "O=C(O)c1ccccc1-c1c2ccc(=O)cc-2oc2cc(O)ccc12",
+      "n_heavy_atoms": 25,
+      "box_center": [
+        3.566,
+        -4.565,
+        1.802
+      ],
+      "box_size": [
+        20.0,
+        20.0,
+        20.0
+      ]
+    },
+    {
+      "item_id": "dock_target_02",
+      "subject_id": "subj_dock_02",
+      "target_id": "target_02",
+      "receptor_pdb": "target_02_receptor.pdb",
+      "receptor_pdbqt": "target_02_receptor.pdbqt",
+      "ligand_smiles": "O=C(Nc1cccc(Oc2ccc(C(=O)O)c(C(=O)O)c2)c1)c1ccc(-c2ccccc2)cc1",
+      "n_heavy_atoms": 34,
+      "box_center": [
+        18.156,
+        2.956,
+        5.465
+      ],
+      "box_size": [
+        20.0,
+        20.0,
+        24.1
+      ]
+    },
+    {
+      "item_id": "dock_target_03",
+      "subject_id": "subj_dock_03",
+      "target_id": "target_03",
+      "receptor_pdb": "target_03_receptor.pdb",
+      "receptor_pdbqt": "target_03_receptor.pdbqt",
+      "ligand_smiles": "Nc1nc2[nH]cc(CN[C@H]3C=C[C@H](O)[C@@H]3O)c2c(=O)[nH]1",
+      "n_heavy_atoms": 20,
+      "box_center": [
+        10.631,
+        21.525,
+        45.733
+      ],
+      "box_size": [
+        20.0,
+        20.0,
+        20.0
+      ]
+    }
+  ]
+}
