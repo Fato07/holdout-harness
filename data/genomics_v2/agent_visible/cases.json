@@ -1,0 +1,1129 @@
+{
+  "schema": "holdout_genomics_cases_v2",
+  "cutoff_date": "2026-12-01",
+  "cutoff_filter": "PUB_DATE:[2026-12-01 TO 2026-12-31] open_access",
+  "snapshot_provenance_note": "Captured via the public JAX HPO API on 2026-12-25T12:09:09Z (relying on HPO curation lag, verified clean of all 10 December 2026 case-report PMIDs) rather than a pre-2026-12-01 archive freeze.",
+  "shuffle_seed": 42,
+  "hpo_snapshot_file": "hpo_snapshot_curation_lag.json",
+  "hpo_snapshot_sha256": "9d1d66ba5bf674ba0edf1c268c48ce860ac2b394bec824510c587978991b5cd6",
+  "cases": [
+    {
+      "item_id": "gen2_case_01",
+      "subject_id": "subj_gen2_01",
+      "case_id": "case_01",
+      "patient_hpo_terms": [
+        {
+          "id": "HP:0001290",
+          "label": "Generalized hypotonia"
+        },
+        {
+          "id": "HP:0002015",
+          "label": "Dysphagia"
+        },
+        {
+          "id": "HP:0002093",
+          "label": "Respiratory insufficiency"
+        },
+        {
+          "id": "HP:0001992",
+          "label": "Organic aciduria"
+        },
+        {
+          "id": "HP:0003593",
+          "label": "Infantile onset"
+        }
+      ],
+      "candidate_variants": [
+        {
+          "variant_id": "case_01_var_01",
+          "gene": "ETFA",
+          "consequence": "stop_gained",
+          "zygosity": "homozygous",
+          "inheritance": "AR",
+          "af": 0.0
+        },
+        {
+          "variant_id": "case_01_var_02",
+          "gene": "ETFDH",
+          "consequence": "synonymous_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.012
+        },
+        {
+          "variant_id": "case_01_var_03",
+          "gene": "SMN1",
+          "consequence": "synonymous_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.019
+        },
+        {
+          "variant_id": "case_01_var_04",
+          "gene": "SLC52A3",
+          "consequence": "synonymous_variant",
+          "zygosity": "homozygous",
+          "inheritance": "AR",
+          "af": 0.045
+        },
+        {
+          "variant_id": "case_01_var_05",
+          "gene": "ETFB",
+          "consequence": "synonymous_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.0081
+        },
+        {
+          "variant_id": "case_01_var_06",
+          "gene": "SLC25A32",
+          "consequence": "frameshift_variant",
+          "zygosity": "homozygous",
+          "inheritance": "AR",
+          "af": 0.0
+        },
+        {
+          "variant_id": "case_01_var_07",
+          "gene": "SLC52A2",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.0018
+        },
+        {
+          "variant_id": "case_01_var_08",
+          "gene": "ACAD9",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.00095
+        },
+        {
+          "variant_id": "case_01_var_09",
+          "gene": "MTM1",
+          "consequence": "synonymous_variant",
+          "zygosity": "hemizygous",
+          "inheritance": "XLR",
+          "af": 0.0064
+        },
+        {
+          "variant_id": "case_01_var_10",
+          "gene": "FLAD1",
+          "consequence": "frameshift_variant",
+          "zygosity": "homozygous",
+          "inheritance": "AR",
+          "af": 0.0
+        }
+      ]
+    },
+    {
+      "item_id": "gen2_case_02",
+      "subject_id": "subj_gen2_02",
+      "case_id": "case_02",
+      "patient_hpo_terms": [
+        {
+          "id": "HP:0000110",
+          "label": "Renal dysplasia"
+        },
+        {
+          "id": "HP:0001942",
+          "label": "Metabolic acidosis"
+        },
+        {
+          "id": "HP:0000589",
+          "label": "Coloboma"
+        },
+        {
+          "id": "HP:0001647",
+          "label": "Bicuspid aortic valve"
+        },
+        {
+          "id": "HP:0000682",
+          "label": "Abnormal dental enamel morphology"
+        },
+        {
+          "id": "HP:0000212",
+          "label": "Gingival overgrowth"
+        },
+        {
+          "id": "HP:0000668",
+          "label": "Hypodontia"
+        }
+      ],
+      "candidate_variants": [
+        {
+          "variant_id": "case_02_var_01",
+          "gene": "CHD7",
+          "consequence": "synonymous_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.015
+        },
+        {
+          "variant_id": "case_02_var_02",
+          "gene": "HCCS",
+          "consequence": "synonymous_variant",
+          "zygosity": "hemizygous",
+          "inheritance": "XLD",
+          "af": 0.0059
+        },
+        {
+          "variant_id": "case_02_var_03",
+          "gene": "TP63",
+          "consequence": "synonymous_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0072
+        },
+        {
+          "variant_id": "case_02_var_04",
+          "gene": "EYA1",
+          "consequence": "synonymous_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0041
+        },
+        {
+          "variant_id": "case_02_var_05",
+          "gene": "EDA",
+          "consequence": "synonymous_variant",
+          "zygosity": "hemizygous",
+          "inheritance": "XLR",
+          "af": 0.011
+        },
+        {
+          "variant_id": "case_02_var_06",
+          "gene": "PAX2",
+          "consequence": "synonymous_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0098
+        },
+        {
+          "variant_id": "case_02_var_07",
+          "gene": "SALL1",
+          "consequence": "synonymous_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0085
+        },
+        {
+          "variant_id": "case_02_var_08",
+          "gene": "PORCN",
+          "consequence": "stop_gained",
+          "zygosity": "mosaic",
+          "inheritance": "XLD",
+          "af": 0.0
+        },
+        {
+          "variant_id": "case_02_var_09",
+          "gene": "WNT10A",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.023
+        },
+        {
+          "variant_id": "case_02_var_10",
+          "gene": "NSDHL",
+          "consequence": "frameshift_variant",
+          "zygosity": "hemizygous",
+          "inheritance": "XLD",
+          "af": 0.0
+        }
+      ]
+    },
+    {
+      "item_id": "gen2_case_03",
+      "subject_id": "subj_gen2_03",
+      "case_id": "case_03",
+      "patient_hpo_terms": [
+        {
+          "id": "HP:0002902",
+          "label": "Hyponatremia"
+        },
+        {
+          "id": "HP:0002133",
+          "label": "Status epilepticus"
+        },
+        {
+          "id": "HP:0002445",
+          "label": "Tetraplegia"
+        },
+        {
+          "id": "HP:0007002",
+          "label": "Motor axonal neuropathy"
+        },
+        {
+          "id": "HP:0002027",
+          "label": "Abdominal pain"
+        },
+        {
+          "id": "HP:0003163",
+          "label": "Elevated urinary delta-aminolevulinic acid"
+        }
+      ],
+      "candidate_variants": [
+        {
+          "variant_id": "case_03_var_01",
+          "gene": "HMBS",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0
+        },
+        {
+          "variant_id": "case_03_var_02",
+          "gene": "ALAD",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.089
+        },
+        {
+          "variant_id": "case_03_var_03",
+          "gene": "UROD",
+          "consequence": "stop_gained",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0
+        },
+        {
+          "variant_id": "case_03_var_04",
+          "gene": "FECH",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.032
+        },
+        {
+          "variant_id": "case_03_var_05",
+          "gene": "TTR",
+          "consequence": "frameshift_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0
+        },
+        {
+          "variant_id": "case_03_var_06",
+          "gene": "CPOX",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.021
+        },
+        {
+          "variant_id": "case_03_var_07",
+          "gene": "PPOX",
+          "consequence": "synonymous_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.014
+        },
+        {
+          "variant_id": "case_03_var_08",
+          "gene": "ALAS2",
+          "consequence": "synonymous_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "XLD",
+          "af": 0.0076
+        },
+        {
+          "variant_id": "case_03_var_09",
+          "gene": "PRRT2",
+          "consequence": "synonymous_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0165
+        },
+        {
+          "variant_id": "case_03_var_10",
+          "gene": "SCN1A",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.31
+        }
+      ]
+    },
+    {
+      "item_id": "gen2_case_04",
+      "subject_id": "subj_gen2_04",
+      "case_id": "case_04",
+      "patient_hpo_terms": [
+        {
+          "id": "HP:0002754",
+          "label": "Osteomyelitis"
+        },
+        {
+          "id": "HP:0000988",
+          "label": "Skin rash"
+        },
+        {
+          "id": "HP:0001386",
+          "label": "Joint swelling"
+        },
+        {
+          "id": "HP:0000938",
+          "label": "Osteopenia"
+        },
+        {
+          "id": "HP:0001531",
+          "label": "Failure to thrive in infancy"
+        }
+      ],
+      "candidate_variants": [
+        {
+          "variant_id": "case_04_var_01",
+          "gene": "CARD14",
+          "consequence": "frameshift_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0
+        },
+        {
+          "variant_id": "case_04_var_02",
+          "gene": "IL1RN",
+          "consequence": "inframe_deletion",
+          "zygosity": "homozygous",
+          "inheritance": "AR",
+          "af": 1e-05
+        },
+        {
+          "variant_id": "case_04_var_03",
+          "gene": "TNFRSF1A",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0195
+        },
+        {
+          "variant_id": "case_04_var_04",
+          "gene": "IL36RN",
+          "consequence": "stop_gained",
+          "zygosity": "homozygous",
+          "inheritance": "AR",
+          "af": 0.0
+        },
+        {
+          "variant_id": "case_04_var_05",
+          "gene": "NOD2",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.24
+        },
+        {
+          "variant_id": "case_04_var_06",
+          "gene": "NLRP3",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.042
+        },
+        {
+          "variant_id": "case_04_var_07",
+          "gene": "MEFV",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.0182
+        },
+        {
+          "variant_id": "case_04_var_08",
+          "gene": "MVK",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.14
+        },
+        {
+          "variant_id": "case_04_var_09",
+          "gene": "PSTPIP1",
+          "consequence": "synonymous_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0087
+        },
+        {
+          "variant_id": "case_04_var_10",
+          "gene": "LPIN2",
+          "consequence": "synonymous_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.0115
+        }
+      ]
+    },
+    {
+      "item_id": "gen2_case_05",
+      "subject_id": "subj_gen2_05",
+      "case_id": "case_05",
+      "patient_hpo_terms": [
+        {
+          "id": "HP:0003201",
+          "label": "Rhabdomyolysis"
+        },
+        {
+          "id": "HP:0003326",
+          "label": "Myalgia"
+        },
+        {
+          "id": "HP:0003546",
+          "label": "Exercise intolerance"
+        },
+        {
+          "id": "HP:0001324",
+          "label": "Muscle weakness"
+        },
+        {
+          "id": "HP:0002913",
+          "label": "Myoglobinuria"
+        },
+        {
+          "id": "HP:0001635",
+          "label": "Congestive heart failure"
+        }
+      ],
+      "candidate_variants": [
+        {
+          "variant_id": "case_05_var_01",
+          "gene": "PYGM",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.0055
+        },
+        {
+          "variant_id": "case_05_var_02",
+          "gene": "HADHA",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.0031
+        },
+        {
+          "variant_id": "case_05_var_03",
+          "gene": "CPT1A",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.0042
+        },
+        {
+          "variant_id": "case_05_var_04",
+          "gene": "HADHB",
+          "consequence": "synonymous_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.011
+        },
+        {
+          "variant_id": "case_05_var_05",
+          "gene": "ACTA2",
+          "consequence": "frameshift_variant",
+          "zygosity": "homozygous",
+          "inheritance": "AR",
+          "af": 0.0
+        },
+        {
+          "variant_id": "case_05_var_06",
+          "gene": "SLC25A20",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.0019
+        },
+        {
+          "variant_id": "case_05_var_07",
+          "gene": "RYR1",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0029
+        },
+        {
+          "variant_id": "case_05_var_08",
+          "gene": "ACADVL",
+          "consequence": "missense_variant",
+          "zygosity": "compound_heterozygous",
+          "inheritance": "AR",
+          "af": 0.0024
+        },
+        {
+          "variant_id": "case_05_var_09",
+          "gene": "CPT2",
+          "consequence": "stop_gained",
+          "zygosity": "compound_heterozygous",
+          "inheritance": "AR",
+          "af": 0.0
+        },
+        {
+          "variant_id": "case_05_var_10",
+          "gene": "ACADM",
+          "consequence": "stop_gained",
+          "zygosity": "homozygous",
+          "inheritance": "AR",
+          "af": 0.0
+        }
+      ]
+    },
+    {
+      "item_id": "gen2_case_06",
+      "subject_id": "subj_gen2_06",
+      "case_id": "case_06",
+      "patient_hpo_terms": [
+        {
+          "id": "HP:0031368",
+          "label": "Bowel perforation"
+        },
+        {
+          "id": "HP:0000963",
+          "label": "Thin skin"
+        },
+        {
+          "id": "HP:0000978",
+          "label": "Bruising susceptibility"
+        },
+        {
+          "id": "HP:0001962",
+          "label": "Palpitations"
+        },
+        {
+          "id": "HP:0010648",
+          "label": "Translucent skin"
+        }
+      ],
+      "candidate_variants": [
+        {
+          "variant_id": "case_06_var_01",
+          "gene": "ACADM",
+          "consequence": "frameshift_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0
+        },
+        {
+          "variant_id": "case_06_var_02",
+          "gene": "ACTA2",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0026
+        },
+        {
+          "variant_id": "case_06_var_03",
+          "gene": "TGFBR2",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0033
+        },
+        {
+          "variant_id": "case_06_var_04",
+          "gene": "FBN1",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0018
+        },
+        {
+          "variant_id": "case_06_var_05",
+          "gene": "TNXB",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.0088
+        },
+        {
+          "variant_id": "case_06_var_06",
+          "gene": "ACAD9",
+          "consequence": "stop_gained",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0
+        },
+        {
+          "variant_id": "case_06_var_07",
+          "gene": "COL3A1",
+          "consequence": "splice_donor_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0
+        },
+        {
+          "variant_id": "case_06_var_08",
+          "gene": "COL5A2",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0044
+        },
+        {
+          "variant_id": "case_06_var_09",
+          "gene": "COL5A1",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0038
+        },
+        {
+          "variant_id": "case_06_var_10",
+          "gene": "PLOD1",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.0051
+        }
+      ]
+    },
+    {
+      "item_id": "gen2_case_07",
+      "subject_id": "subj_gen2_07",
+      "case_id": "case_07",
+      "patient_hpo_terms": [
+        {
+          "id": "HP:0000407",
+          "label": "Sensorineural hearing impairment"
+        },
+        {
+          "id": "HP:0001954",
+          "label": "Recurrent fever"
+        },
+        {
+          "id": "HP:0002829",
+          "label": "Arthralgia"
+        },
+        {
+          "id": "HP:0000093",
+          "label": "Proteinuria"
+        },
+        {
+          "id": "HP:0001701",
+          "label": "Pericarditis"
+        },
+        {
+          "id": "HP:0000083",
+          "label": "Renal insufficiency"
+        }
+      ],
+      "candidate_variants": [
+        {
+          "variant_id": "case_07_var_01",
+          "gene": "MEFV",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.0049
+        },
+        {
+          "variant_id": "case_07_var_02",
+          "gene": "NLRP3",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0
+        },
+        {
+          "variant_id": "case_07_var_03",
+          "gene": "ACAD9",
+          "consequence": "stop_gained",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0
+        },
+        {
+          "variant_id": "case_07_var_04",
+          "gene": "NLRP12",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0058
+        },
+        {
+          "variant_id": "case_07_var_05",
+          "gene": "ACADM",
+          "consequence": "frameshift_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0
+        },
+        {
+          "variant_id": "case_07_var_06",
+          "gene": "MVK",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.0037
+        },
+        {
+          "variant_id": "case_07_var_07",
+          "gene": "NOD2",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0063
+        },
+        {
+          "variant_id": "case_07_var_08",
+          "gene": "NLRC4",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0022
+        },
+        {
+          "variant_id": "case_07_var_09",
+          "gene": "OTULIN",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.0044
+        },
+        {
+          "variant_id": "case_07_var_10",
+          "gene": "ADA2",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.0031
+        }
+      ]
+    },
+    {
+      "item_id": "gen2_case_08",
+      "subject_id": "subj_gen2_08",
+      "case_id": "case_08",
+      "patient_hpo_terms": [
+        {
+          "id": "HP:0002910",
+          "label": "Elevated hepatic transaminase"
+        },
+        {
+          "id": "HP:0002240",
+          "label": "Hepatomegaly"
+        },
+        {
+          "id": "HP:0000280",
+          "label": "Coarse facial features"
+        },
+        {
+          "id": "HP:0003349",
+          "label": "Sialuria"
+        },
+        {
+          "id": "HP:0001397",
+          "label": "Hepatic steatosis"
+        }
+      ],
+      "candidate_variants": [
+        {
+          "variant_id": "case_08_var_01",
+          "gene": "NANS",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.0028
+        },
+        {
+          "variant_id": "case_08_var_02",
+          "gene": "NEU1",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.0045
+        },
+        {
+          "variant_id": "case_08_var_03",
+          "gene": "AGPS",
+          "consequence": "frameshift_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0
+        },
+        {
+          "variant_id": "case_08_var_04",
+          "gene": "ACTA2",
+          "consequence": "stop_gained",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0
+        },
+        {
+          "variant_id": "case_08_var_05",
+          "gene": "GAA",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.0052
+        },
+        {
+          "variant_id": "case_08_var_06",
+          "gene": "GNE",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0
+        },
+        {
+          "variant_id": "case_08_var_07",
+          "gene": "SLC17A5",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.0039
+        },
+        {
+          "variant_id": "case_08_var_08",
+          "gene": "GBA1",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.0036
+        },
+        {
+          "variant_id": "case_08_var_09",
+          "gene": "NPC1",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.0041
+        },
+        {
+          "variant_id": "case_08_var_10",
+          "gene": "SMPD1",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.0067
+        }
+      ]
+    },
+    {
+      "item_id": "gen2_case_09",
+      "subject_id": "subj_gen2_09",
+      "case_id": "case_09",
+      "patient_hpo_terms": [
+        {
+          "id": "HP:0008905",
+          "label": "Rhizomelia"
+        },
+        {
+          "id": "HP:0010655",
+          "label": "Epiphyseal stippling"
+        },
+        {
+          "id": "HP:0000518",
+          "label": "Cataract"
+        },
+        {
+          "id": "HP:0001081",
+          "label": "Cholelithiasis"
+        },
+        {
+          "id": "HP:0001371",
+          "label": "Flexion contracture"
+        },
+        {
+          "id": "HP:0000252",
+          "label": "Microcephaly"
+        }
+      ],
+      "candidate_variants": [
+        {
+          "variant_id": "case_09_var_01",
+          "gene": "AGPS",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.0033
+        },
+        {
+          "variant_id": "case_09_var_02",
+          "gene": "PHYH",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.0062
+        },
+        {
+          "variant_id": "case_09_var_03",
+          "gene": "PEX7",
+          "consequence": "splice_donor_variant",
+          "zygosity": "homozygous",
+          "inheritance": "AR",
+          "af": 0.0
+        },
+        {
+          "variant_id": "case_09_var_04",
+          "gene": "ARSE",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "XLR",
+          "af": 0.0048
+        },
+        {
+          "variant_id": "case_09_var_05",
+          "gene": "ACAD9",
+          "consequence": "stop_gained",
+          "zygosity": "homozygous",
+          "inheritance": "AR",
+          "af": 0.0
+        },
+        {
+          "variant_id": "case_09_var_06",
+          "gene": "EBP",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "XLD",
+          "af": 0.0022
+        },
+        {
+          "variant_id": "case_09_var_07",
+          "gene": "PEX1",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.0054
+        },
+        {
+          "variant_id": "case_09_var_08",
+          "gene": "ACADM",
+          "consequence": "frameshift_variant",
+          "zygosity": "homozygous",
+          "inheritance": "AR",
+          "af": 0.0
+        },
+        {
+          "variant_id": "case_09_var_09",
+          "gene": "PEX5",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.0029
+        },
+        {
+          "variant_id": "case_09_var_10",
+          "gene": "GNPAT",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AR",
+          "af": 0.0041
+        }
+      ]
+    },
+    {
+      "item_id": "gen2_case_10",
+      "subject_id": "subj_gen2_10",
+      "case_id": "case_10",
+      "patient_hpo_terms": [
+        {
+          "id": "HP:0000567",
+          "label": "Chorioretinal coloboma"
+        },
+        {
+          "id": "HP:0000541",
+          "label": "Retinal detachment"
+        },
+        {
+          "id": "HP:0000175",
+          "label": "Cleft palate"
+        },
+        {
+          "id": "HP:0000204",
+          "label": "Cleft upper lip"
+        },
+        {
+          "id": "HP:0000407",
+          "label": "Sensorineural hearing impairment"
+        },
+        {
+          "id": "HP:0002216",
+          "label": "Premature graying of hair"
+        }
+      ],
+      "candidate_variants": [
+        {
+          "variant_id": "case_10_var_01",
+          "gene": "CHD7",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0021
+        },
+        {
+          "variant_id": "case_10_var_02",
+          "gene": "TFAP2A",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0
+        },
+        {
+          "variant_id": "case_10_var_03",
+          "gene": "OTX2",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0039
+        },
+        {
+          "variant_id": "case_10_var_04",
+          "gene": "EYA1",
+          "consequence": "stop_gained",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0
+        },
+        {
+          "variant_id": "case_10_var_05",
+          "gene": "PAX2",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0029
+        },
+        {
+          "variant_id": "case_10_var_06",
+          "gene": "VSX2",
+          "consequence": "stop_gained",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0
+        },
+        {
+          "variant_id": "case_10_var_07",
+          "gene": "ACAD9",
+          "consequence": "frameshift_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0
+        },
+        {
+          "variant_id": "case_10_var_08",
+          "gene": "SIX1",
+          "consequence": "frameshift_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0
+        },
+        {
+          "variant_id": "case_10_var_09",
+          "gene": "SALL4",
+          "consequence": "missense_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0056
+        },
+        {
+          "variant_id": "case_10_var_10",
+          "gene": "SIX5",
+          "consequence": "synonymous_variant",
+          "zygosity": "heterozygous",
+          "inheritance": "AD",
+          "af": 0.0087
+        }
+      ]
+    }
+  ]
+}
