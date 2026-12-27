@@ -279,10 +279,19 @@ class AuditTrace:
         return entry
 
 
-def verify_trace(path: str | Path, expected_head: str | None = None) -> tuple[bool, list[str]]:
-    """Verify sequence numbers, chain links and entry hashes of a JSONL trace."""
+def verify_trace(
+    path: str | Path,
+    expected_head: str | None = None,
+    single_run: bool = True,
+) -> tuple[bool, list[str]]:
+    """Verify sequence numbers, chain links and entry hashes of a JSONL trace.
+
+    When single_run=True (default), rejects appended multi-run traces containing
+    more than one run_start event even when the hash chain itself is unbroken.
+    """
     problems: list[str] = []
     prev = ZERO_HASH
+    run_starts = 0
     lines = [l for l in Path(path).read_text(encoding="utf-8").splitlines() if l.strip()]
     for i, line in enumerate(lines, start=1):
         try:
@@ -298,7 +307,11 @@ def verify_trace(path: str | Path, expected_head: str | None = None) -> tuple[bo
         recomputed = sha256_json({k: v for k, v in entry.items() if k != "entry_sha256"})
         if recorded != recomputed:
             problems.append(f"line {i}: entry hash mismatch (tampered)")
+        if entry.get("event") == "run_start":
+            run_starts += 1
         prev = recorded
+    if single_run and run_starts > 1:
+        problems.append(f"multiple runs appended to trace (found {run_starts} run_start events)")
     if expected_head is not None and prev != expected_head:
         problems.append("trace head differs from the recorded head")
     return (not problems), problems

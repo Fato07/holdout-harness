@@ -172,3 +172,30 @@ def test_trace_chain_detects_edits_and_deletions(tmp_path):
     assert not verify_trace(path)[0]
     path.write_text("\n".join(lines) + "\n")
     assert not verify_trace(path, expected_head="f" * 64)[0]
+
+
+
+def test_verify_trace_single_run_rejects_appended_runs(tmp_path):
+    path = tmp_path / "trace.jsonl"
+    t1 = AuditTrace(path)
+    t1.append("run_start", prereg_id="run_1")
+    t1.append("run_end", status="completed")
+
+    ok, problems = verify_trace(path, expected_head=t1.prev, single_run=True)
+    assert ok, problems
+
+    # Appending a second run keeps the hash chain intact, but single_run=True
+    # (the default) must reject it while single_run=False still verifies the chain.
+    t2 = AuditTrace(path)
+    t2.append("run_start", prereg_id="run_2")
+    t2.append("run_end", status="completed")
+
+    ok_chain, chain_problems = verify_trace(path, expected_head=t2.prev, single_run=False)
+    assert ok_chain, chain_problems
+
+    ok_single, single_problems = verify_trace(path, expected_head=t2.prev, single_run=True)
+    assert not ok_single
+    assert any("run_start" in msg and "found 2" in msg for msg in single_problems)
+
+    ok_default, _ = verify_trace(path, expected_head=t2.prev)
+    assert not ok_default

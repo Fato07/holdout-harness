@@ -1,4 +1,4 @@
-"""Holdout Eval for Science: domain-agnostic leakage-proof evaluation harness."""
+"""Holdout Eval for Science: domain-agnostic scientific agent evaluation harness with SHA-256 pre-registration, sealed answer keys, offline MCP isolation, and leakage/split gates."""
 
 from .agent_runner import AgentBudget, AgentSession, SUBMIT_TOOL_NAME, run_agent_eval
 from .contracts import Benchmark, DomainPlugin, EvalItem, EvalResult, Policy, Skill, SkillContext, Tool, Workflow, WorkflowStep

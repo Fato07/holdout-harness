@@ -1,6 +1,7 @@
 from .biosecurity import BiosecurityPlugin
 from .chemistry_materials import ChemistryMaterialsPlugin
 from .docking_vina import DrugDockingVinaPlugin, docking_scorer, make_docking_reference_agent
+from .docking_v2 import DrugDockingV2Plugin, docking_v2_scorer, make_docking_v2_reference_agent
 from .genomics import GenomicsPlugin
 from .genomics_replay import GenomicsReplayPlugin, genomics_replay_scorer, make_genomics_reference_agent
 from .genomics_replay_v2 import GenomicsReplayV2Plugin, write_leaked_hpo_snapshot_v2
@@ -32,6 +33,7 @@ __all__ = [
     "BUILTIN_PLUGINS",
     "BiosecurityPlugin",
     "ChemistryMaterialsPlugin",
+    "DrugDockingV2Plugin",
     "DrugDockingVinaPlugin",
     "GenomicsPlugin",
     "GenomicsReplayPlugin",
@@ -41,9 +43,11 @@ __all__ = [
     "NeuroEEGSleepEDFPlugin",
     "NeuroEEGSplitPlugin",
     "docking_scorer",
+    "docking_v2_scorer",
     "genomics_replay_scorer",
     "load_builtin_plugins",
     "make_docking_reference_agent",
+    "make_docking_v2_reference_agent",
     "make_genomics_reference_agent",
     "make_neuro_reference_agent",
     "make_neuro_v2_reference_agent",

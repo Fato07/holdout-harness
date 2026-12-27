@@ -1,0 +1,153 @@
+{
+  "schema": "holdout_docking_targets_v2",
+  "cutoff_date": "2026-12-01",
+  "cutoff_filter": ">=2026-12-01",
+  "coordinate_frame": "per_target_rigid_se3_randomized",
+  "box_construction": "deterministic_jittered_pocket_1.8A",
+  "targets": [
+    {
+      "item_id": "dock_v2_target_01",
+      "target_id": "target_01",
+      "receptor_pdb": "target_01_receptor.pdb",
+      "receptor_pdbqt": "target_01_receptor.pdbqt",
+      "ligand_smiles": "Nc1ncnc2c1ncn2[C@@H]1O[C@@H]2COP(=O)(O)OP(=O)(O)OC[C@H]3O[C@@H](O[C@H]2[C@H]1O)[C@H](O)[C@@H]3O",
+      "n_heavy_atoms": 35,
+      "box_center": [
+        -15.372,
+        46.824,
+        -46.786
+      ],
+      "box_size": [
+        22.0,
+        22.0,
+        22.0
+      ]
+    },
+    {
+      "item_id": "dock_v2_target_02",
+      "target_id": "target_02",
+      "receptor_pdb": "target_02_receptor.pdb",
+      "receptor_pdbqt": "target_02_receptor.pdbqt",
+      "ligand_smiles": "CCn1cc(C(=O)NCc2ccc(F)cc2)cn1",
+      "n_heavy_atoms": 18,
+      "box_center": [
+        -33.624,
+        43.278,
+        8.459
+      ],
+      "box_size": [
+        22.0,
+        22.0,
+        22.0
+      ]
+    },
+    {
+      "item_id": "dock_v2_target_03",
+      "target_id": "target_03",
+      "receptor_pdb": "target_03_receptor.pdb",
+      "receptor_pdbqt": "target_03_receptor.pdbqt",
+      "ligand_smiles": "Cc1cc(N)nc(-c2cc3nc(OC[C@@H]4CCCN4C)nc(N(C)C)c3cc2Cl)c1C(F)(F)F",
+      "n_heavy_atoms": 34,
+      "box_center": [
+        30.71,
+        -51.56,
+        -39.591
+      ],
+      "box_size": [
+        23.4,
+        22.0,
+        22.0
+      ]
+    },
+    {
+      "item_id": "dock_v2_target_04",
+      "target_id": "target_04",
+      "receptor_pdb": "target_04_receptor.pdb",
+      "receptor_pdbqt": "target_04_receptor.pdbqt",
+      "ligand_smiles": "Nc1nc(Cl)c2ncn(Cc3cc4c(cc3I)OCO4)c2n1",
+      "n_heavy_atoms": 22,
+      "box_center": [
+        12.787,
+        -38.864,
+        12.32
+      ],
+      "box_size": [
+        22.0,
+        22.0,
+        22.0
+      ]
+    },
+    {
+      "item_id": "dock_v2_target_05",
+      "target_id": "target_05",
+      "receptor_pdb": "target_05_receptor.pdb",
+      "receptor_pdbqt": "target_05_receptor.pdbqt",
+      "ligand_smiles": "Cn1cnc(Cn2c(=O)nc(Nc3cc4cn(C)nc4cc3Cl)n(Cc3cc(F)c(F)cc3F)c2=O)n1",
+      "n_heavy_atoms": 37,
+      "box_center": [
+        9.883,
+        2.499,
+        26.892
+      ],
+      "box_size": [
+        22.0,
+        22.0,
+        22.0
+      ]
+    },
+    {
+      "item_id": "dock_v2_target_06",
+      "target_id": "target_06",
+      "receptor_pdb": "target_06_receptor.pdb",
+      "receptor_pdbqt": "target_06_receptor.pdbqt",
+      "ligand_smiles": "O=C(c1cnn2ccc(-c3ccc(C4CCCCC4)cc3)cc12)N1CC(CF)C1",
+      "n_heavy_atoms": 29,
+      "box_center": [
+        41.303,
+        -67.537,
+        61.714
+      ],
+      "box_size": [
+        22.0,
+        23.3,
+        22.0
+      ]
+    },
+    {
+      "item_id": "dock_v2_target_07",
+      "target_id": "target_07",
+      "receptor_pdb": "target_07_receptor.pdb",
+      "receptor_pdbqt": "target_07_receptor.pdbqt",
+      "ligand_smiles": "CON(C)C(=O)c1ccc(N2CCN(c3ncnn4cc(-c5cnn(C)c5)cc34)CC2)c(C#N)c1",
+      "n_heavy_atoms": 35,
+      "box_center": [
+        48.998,
+        69.349,
+        9.906
+      ],
+      "box_size": [
+        22.0,
+        22.0,
+        25.5
+      ]
+    },
+    {
+      "item_id": "dock_v2_target_08",
+      "target_id": "target_08",
+      "receptor_pdb": "target_08_receptor.pdb",
+      "receptor_pdbqt": "target_08_receptor.pdbqt",
+      "ligand_smiles": "N#Cc1c(C2CCCCC2)nc(Sc2ccc(C(F)(F)F)cc2[N+](=O)O)[nH]c1=O",
+      "n_heavy_atoms": 29,
+      "box_center": [
+        -36.486,
+        10.7,
+        -65.853
+      ],
+      "box_size": [
+        22.0,
+        22.0,
+        22.0
+      ]
+    }
+  ]
+}

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "holdout-harness"
 version = "0.1.0"
-description = "Holdout Eval for Science: leakage-proof, domain-agnostic scientific agent evaluation harness"
+description = "Holdout Eval for Science: domain-agnostic scientific agent evaluation harness with SHA-256 pre-registration, sealed answer keys, offline MCP isolation, and leakage/split gates"
 readme = "README.md"
 license = {text = "Apache-2.0"}
 authors = [{name = "Fathin Dosunmu"}]
