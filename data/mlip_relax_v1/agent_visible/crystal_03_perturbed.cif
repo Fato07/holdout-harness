@@ -1,0 +1,24 @@
+data_crystal_03
+_cell_length_a    4.4916719526
+_cell_length_b    4.5351593096
+_cell_length_c    9.3271035816
+_cell_angle_alpha 91.0151581424
+_cell_angle_beta  88.2546390657
+_cell_angle_gamma 89.8285508401
+_symmetry_Int_Tables_number 1
+loop_
+ _symmetry_equiv_pos_as_xyz
+ x,y,z
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+ As As1 0.2695670026 0.6289744641 0.1048217191 1.0000000000
+ Eu Eu1 0.7105847320 0.1166602240 0.1261403261 1.0000000000
+ Eu Eu2 0.1821499434 0.4206294325 0.4922288207 1.0000000000
+ Sn Sn1 0.6031490284 0.0154757012 0.7312191198 1.0000000000
+ As As2 0.6877406249 0.0867816810 0.4283201911 1.0000000000
+ Sn Sn2 0.1229571166 0.3741610141 0.8650926481 1.0000000000

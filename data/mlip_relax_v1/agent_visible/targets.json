@@ -1,0 +1,109 @@
+{
+  "schema": "holdout_mlip_relax_targets_v1",
+  "domain": "mlip_relax_v1",
+  "n_targets": 8,
+  "cutoff_date": "2026-06-01",
+  "fmax_target_ev_per_a": 0.05,
+  "symprec_a": 0.1,
+  "angle_tolerance_deg": 5.0,
+  "targets": [
+    {
+      "item_id": "crystal_01",
+      "target_id": "crystal_01",
+      "perturbed_cif": "crystal_01_perturbed.cif",
+      "n_atoms": 18,
+      "element_set": [
+        "As",
+        "O",
+        "Zn"
+      ],
+      "fmax_target_ev_per_a": 0.05
+    },
+    {
+      "item_id": "crystal_02",
+      "target_id": "crystal_02",
+      "perturbed_cif": "crystal_02_perturbed.cif",
+      "n_atoms": 28,
+      "element_set": [
+        "As",
+        "Eu",
+        "Ga"
+      ],
+      "fmax_target_ev_per_a": 0.05
+    },
+    {
+      "item_id": "crystal_03",
+      "target_id": "crystal_03",
+      "perturbed_cif": "crystal_03_perturbed.cif",
+      "n_atoms": 6,
+      "element_set": [
+        "As",
+        "Eu",
+        "Sn"
+      ],
+      "fmax_target_ev_per_a": 0.05
+    },
+    {
+      "item_id": "crystal_04",
+      "target_id": "crystal_04",
+      "perturbed_cif": "crystal_04_perturbed.cif",
+      "n_atoms": 36,
+      "element_set": [
+        "In",
+        "Na",
+        "Te"
+      ],
+      "fmax_target_ev_per_a": 0.05
+    },
+    {
+      "item_id": "crystal_05",
+      "target_id": "crystal_05",
+      "perturbed_cif": "crystal_05_perturbed.cif",
+      "n_atoms": 40,
+      "element_set": [
+        "Cl",
+        "Mo",
+        "O",
+        "Se"
+      ],
+      "fmax_target_ev_per_a": 0.05
+    },
+    {
+      "item_id": "crystal_06",
+      "target_id": "crystal_06",
+      "perturbed_cif": "crystal_06_perturbed.cif",
+      "n_atoms": 52,
+      "element_set": [
+        "As",
+        "Eu",
+        "Ga"
+      ],
+      "fmax_target_ev_per_a": 0.05
+    },
+    {
+      "item_id": "crystal_07",
+      "target_id": "crystal_07",
+      "perturbed_cif": "crystal_07_perturbed.cif",
+      "n_atoms": 8,
+      "element_set": [
+        "C",
+        "N",
+        "Sr"
+      ],
+      "fmax_target_ev_per_a": 0.05
+    },
+    {
+      "item_id": "crystal_08",
+      "target_id": "crystal_08",
+      "perturbed_cif": "crystal_08_perturbed.cif",
+      "n_atoms": 52,
+      "element_set": [
+        "O",
+        "Si",
+        "Sr",
+        "Zn"
+      ],
+      "fmax_target_ev_per_a": 0.05
+    }
+  ]
+}

@@ -5,6 +5,13 @@ from .docking_v2 import DrugDockingV2Plugin, docking_v2_scorer, make_docking_v2_
 from .genomics import GenomicsPlugin
 from .genomics_replay import GenomicsReplayPlugin, genomics_replay_scorer, make_genomics_reference_agent
 from .genomics_replay_v2 import GenomicsReplayV2Plugin, write_leaked_hpo_snapshot_v2
+from .mlip_relax_v1 import (
+    HarmonicMockBackend,
+    MLIPRelaxV1Plugin,
+    MaceMP0Backend,
+    make_mlip_relax_v1_reference_agent,
+    mlip_relax_v1_scorer,
+)
 from .neuro_eeg_v2 import (
     NeuroEEGSleepEDFPlugin,
     make_neuro_v2_reference_agent,
@@ -38,6 +45,9 @@ __all__ = [
     "GenomicsPlugin",
     "GenomicsReplayPlugin",
     "GenomicsReplayV2Plugin",
+    "HarmonicMockBackend",
+    "MLIPRelaxV1Plugin",
+    "MaceMP0Backend",
     "write_leaked_hpo_snapshot_v2",
     "NeuroEEGPlugin",
     "NeuroEEGSleepEDFPlugin",
@@ -49,6 +59,8 @@ __all__ = [
     "make_docking_reference_agent",
     "make_docking_v2_reference_agent",
     "make_genomics_reference_agent",
+    "make_mlip_relax_v1_reference_agent",
+    "mlip_relax_v1_scorer",
     "make_neuro_reference_agent",
     "make_neuro_v2_reference_agent",
     "neuro_eeg_scorer",
