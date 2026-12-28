@@ -228,6 +228,36 @@ def test_mlip_fresh_clone_harmonic_end_to_end(tmp_path: Path):
     assert "offline" in str(res).lower() or "network" in str(res).lower()
 
 
+def test_mlip_reference_agent_bit_exact_replay(tmp_path: Path):
+    """The reference agent must produce a bit-exact outputs_sha256 across two
+    independent runs on the same cohort, using the stdlib harmonic backend so it
+    runs on a fresh clone with no torch/pymatgen dependency. This checks
+    determinism of the reference agent and scorer path; the separate MACE-MP-0
+    replay fixture (crystal_07) covers bit-exact reproducibility with the real
+    backend.
+    """
+    data_dir, backend = _make_synthetic_cohort(tmp_path / "mlip_data")
+
+    def _one_run(tag: str) -> str:
+        plugin = MLIPRelaxV1Plugin(data_dir, backend=backend, max_chunks=3)
+        bm = plugin.benchmark()
+        report = _run_mlip_eval(
+            plugin,
+            bm,
+            make_mlip_relax_v1_reference_agent(max_chunks=3),
+            tmp_path / f"run_replay_{tag}",
+            f"test-mlip-replay-{tag}",
+        )
+        assert report.status == "completed"
+        assert report.scores["errors"] == 0
+        assert report.outputs_sha256 is not None
+        return report.outputs_sha256
+
+    sha_a = _one_run("a")
+    sha_b = _one_run("b")
+    assert sha_a == sha_b, f"reference agent outputs not bit-exact: {sha_a} != {sha_b}"
+
+
 def test_mlip_relax_step_cap_and_symprec_clamp(tmp_path: Path):
     data_dir, backend = _make_synthetic_cohort(tmp_path / "mlip_data")
     plugin = MLIPRelaxV1Plugin(data_dir, backend=backend)
