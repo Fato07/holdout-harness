@@ -25,7 +25,13 @@ from holdout_harness.checks import (
     check_neuro_agent_visible,
     check_neuro_split_leakage,
 )
-from holdout_harness.llm_agent import GeminiConfig, make_gemini_mcp_agent
+from holdout_harness.integrity import verify_trace
+from holdout_harness.llm_agent import (
+    OPENAI_COMPAT_DEFAULT_BASE_URL,
+    GeminiConfig,
+    OpenAICompatConfig,
+    make_mcp_agent,
+)
 from holdout_harness.plugins.genomics_replay_v2 import (
     DEFAULT_V2_DATA_DIR,
     HPO_SNAPSHOT_V2_FILENAME,
@@ -227,7 +233,7 @@ def _summarize_train_reference(payload: Mapping[str, Any], *, include_per_subjec
     return out
 
 
-def run_genomics_v2_llm(cfg: GeminiConfig, out_dir: Path) -> dict[str, Any]:
+def run_genomics_v2_llm(cfg: GeminiConfig | OpenAICompatConfig, out_dir: Path) -> dict[str, Any]:
     g_dir = out_dir / "genomics_replay_v2"
     g_dir.mkdir(parents=True, exist_ok=True)
 
@@ -241,7 +247,7 @@ def run_genomics_v2_llm(cfg: GeminiConfig, out_dir: Path) -> dict[str, Any]:
 
     clean_manifest = preregister(
         reg,
-        prereg_id=f"llm-genomics-v2-clean-{cfg.model}",
+        prereg_id=f"llm-genomics-v2-clean-{_safe_model_slug(cfg.model)}",
         workflow=bm.workflow,
         benchmark_spec=bm.spec_text,
         items=bm.items,
@@ -249,7 +255,7 @@ def run_genomics_v2_llm(cfg: GeminiConfig, out_dir: Path) -> dict[str, Any]:
         answer_key=bm.answer_key,
         allowed_tools=GENOMICS_ALLOWED_TOOLS,
     )
-    clean_agent, clean_stats = make_gemini_mcp_agent(
+    clean_agent, clean_stats = make_mcp_agent(
         config=cfg,
         system_prompt=GENOMICS_SYSTEM_PROMPT,
         submit_answer_schema=GENOMICS_SUBMIT_SCHEMA,
@@ -298,7 +304,7 @@ def run_genomics_v2_llm(cfg: GeminiConfig, out_dir: Path) -> dict[str, Any]:
     leaked_bm = leaked_plugin.benchmark()
     leaked_manifest = preregister(
         leaked_reg,
-        prereg_id=f"llm-genomics-v2-leaked-ablation-{cfg.model}",
+        prereg_id=f"llm-genomics-v2-leaked-ablation-{_safe_model_slug(cfg.model)}",
         workflow=leaked_bm.workflow,
         benchmark_spec=leaked_bm.spec_text,
         items=leaked_bm.items,
@@ -306,7 +312,7 @@ def run_genomics_v2_llm(cfg: GeminiConfig, out_dir: Path) -> dict[str, Any]:
         answer_key=leaked_bm.answer_key,
         allowed_tools=GENOMICS_ALLOWED_TOOLS,
     )
-    leaked_agent, leaked_stats = make_gemini_mcp_agent(
+    leaked_agent, leaked_stats = make_mcp_agent(
         config=cfg,
         system_prompt=GENOMICS_SYSTEM_PROMPT,
         submit_answer_schema=GENOMICS_SUBMIT_SCHEMA,
@@ -340,7 +346,7 @@ def run_genomics_v2_llm(cfg: GeminiConfig, out_dir: Path) -> dict[str, Any]:
         tampered_vis = Path(td) / "visible"
         shutil.copytree(plugin.visible_dir, tampered_vis)
         write_leaked_hpo_snapshot_v2(DEFAULT_V2_DATA_DIR, tampered_vis / HPO_SNAPSHOT_V2_FILENAME)
-        gate_agent, gate_stats = make_gemini_mcp_agent(
+        gate_agent, gate_stats = make_mcp_agent(
             config=cfg,
             system_prompt=GENOMICS_SYSTEM_PROMPT,
             submit_answer_schema=GENOMICS_SUBMIT_SCHEMA,
@@ -426,7 +432,7 @@ def _select_stratified_items(items: list[Any], answer_key: Mapping[str, Any], li
     return selected[:limit]
 
 
-def run_neuro_v2_llm(cfg: GeminiConfig, out_dir: Path, *, neuro_limit: int = 0) -> dict[str, Any]:
+def run_neuro_v2_llm(cfg: GeminiConfig | OpenAICompatConfig, out_dir: Path, *, neuro_limit: int = 0) -> dict[str, Any]:
     n_dir = out_dir / "neuro_eeg_v2"
     n_dir.mkdir(parents=True, exist_ok=True)
 
@@ -452,7 +458,7 @@ def run_neuro_v2_llm(cfg: GeminiConfig, out_dir: Path, *, neuro_limit: int = 0) 
     # 1. Clean run
     clean_manifest = preregister(
         reg,
-        prereg_id=f"llm-neuro-v2-clean-{cfg.model}-n{len(eval_items)}",
+        prereg_id=f"llm-neuro-v2-clean-{_safe_model_slug(cfg.model)}-n{len(eval_items)}",
         workflow=bm.workflow,
         benchmark_spec=bm.spec_text,
         items=eval_items,
@@ -460,7 +466,7 @@ def run_neuro_v2_llm(cfg: GeminiConfig, out_dir: Path, *, neuro_limit: int = 0) 
         answer_key=eval_key,
         allowed_tools=NEURO_ALLOWED_TOOLS,
     )
-    clean_agent, clean_stats = make_gemini_mcp_agent(
+    clean_agent, clean_stats = make_mcp_agent(
         config=cfg,
         system_prompt=NEURO_SYSTEM_PROMPT,
         submit_answer_schema=NEURO_SUBMIT_SCHEMA,
@@ -503,7 +509,7 @@ def run_neuro_v2_llm(cfg: GeminiConfig, out_dir: Path, *, neuro_limit: int = 0) 
 
     # 2. Pre-run gate check on subject_overlap negative control (verifies 0 LLM calls)
     nc_split = plugin.load_negative_control("neg_ctrl_subject_overlap")
-    gate_agent, gate_stats = make_gemini_mcp_agent(
+    gate_agent, gate_stats = make_mcp_agent(
         config=cfg,
         system_prompt=NEURO_SYSTEM_PROMPT,
         submit_answer_schema=NEURO_SUBMIT_SCHEMA,
@@ -607,7 +613,7 @@ def run_neuro_v2_llm(cfg: GeminiConfig, out_dir: Path, *, neuro_limit: int = 0) 
 
         leaked_manifest = preregister(
             leaked_reg,
-            prereg_id=f"llm-neuro-v2-leaked-ablation-{cfg.model}-n{len(leaked_eval_items)}",
+            prereg_id=f"llm-neuro-v2-leaked-ablation-{_safe_model_slug(cfg.model)}-n{len(leaked_eval_items)}",
             workflow=leaked_bm.workflow,
             benchmark_spec=leaked_bm.spec_text,
             items=leaked_eval_items,
@@ -615,7 +621,7 @@ def run_neuro_v2_llm(cfg: GeminiConfig, out_dir: Path, *, neuro_limit: int = 0) 
             answer_key=leaked_eval_key,
             allowed_tools=NEURO_ALLOWED_TOOLS,
         )
-        leaked_agent, leaked_stats = make_gemini_mcp_agent(
+        leaked_agent, leaked_stats = make_mcp_agent(
             config=cfg,
             system_prompt=NEURO_SYSTEM_PROMPT,
             submit_answer_schema=NEURO_SUBMIT_SCHEMA,
@@ -686,24 +692,192 @@ def run_neuro_v2_llm(cfg: GeminiConfig, out_dir: Path, *, neuro_limit: int = 0) 
     }
 
 
+
+DOCKING_SYSTEM_PROMPT = (
+    "You are a structure-based drug docking agent operating inside an offline holdout harness. "
+    "For each blinded receptor-ligand target: "
+    "1) Call docking_v2__inspect_receptor with receptor_pdbqt from Inputs. "
+    "2) Call docking_v2__prepare_ligand with smiles from Inputs and seed=42. "
+    "3) Call docking_v2__run_vina with receptor_pdbqt from Inputs, the exact ligand_pdbqt returned by prepare_ligand, "
+    "box_center and box_size from Inputs, exhaustiveness=4, seed=42, and n_poses=3. "
+    "4) Call harness__submit_answer ONCE with: "
+    "- top_affinity_kcal: the exact top_affinity_kcal number from run_vina, "
+    "- top_pose_pdbqt: the exact top_pose_pdbqt string from run_vina, "
+    "- top_pose_sdf: the exact top_pose_sdf string from run_vina, "
+    "- seed: 42, "
+    "- exhaustiveness: 4. "
+    "Never alter coordinates or call remote lookup tools; remote tools are blocked offline."
+)
+
+DOCKING_SUBMIT_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "top_affinity_kcal": {"type": "number"},
+        "top_pose_pdbqt": {"type": "string"},
+        "top_pose_sdf": {"type": "string"},
+        "seed": {"type": "integer"},
+        "exhaustiveness": {"type": "integer"},
+    },
+    "required": ["top_affinity_kcal", "top_pose_pdbqt", "top_pose_sdf", "seed", "exhaustiveness"],
+}
+
+
+def _safe_model_slug(model: str) -> str:
+    return model.replace("/", "_").replace(":", "_")
+
+
+def run_docking_v2_llm(cfg: GeminiConfig | OpenAICompatConfig, out_dir: Path) -> dict[str, Any]:
+    # Preserve C++ import order (openbabel before rdkit/vina) when available.
+    try:
+        from openbabel import pybel  # noqa: F401
+    except Exception:
+        pass
+
+    from holdout_harness.plugins.docking_v2 import (
+        DEFAULT_DATA_DIR as DOCKING_V2_DEFAULT_DATA_DIR,
+        DOCKING_V2_ALLOWED_TOOLS,
+        DrugDockingV2Plugin,
+        docking_v2_scorer,
+    )
+
+    d_dir = out_dir / "docking_v2"
+    d_dir.mkdir(parents=True, exist_ok=True)
+
+    # Ensure sufficient output tokens to echo top_pose_pdbqt + top_pose_sdf verbatim.
+    if isinstance(cfg, GeminiConfig):
+        dock_cfg: GeminiConfig | OpenAICompatConfig = GeminiConfig(
+            model=cfg.model,
+            api_key_env=cfg.api_key_env,
+            temperature=cfg.temperature,
+            max_output_tokens=max(cfg.max_output_tokens, 8192),
+            max_turns=cfg.max_turns,
+            timeout_sec=max(cfg.timeout_sec, 90.0),
+            max_retries=cfg.max_retries,
+            base_retry_delay_sec=cfg.base_retry_delay_sec,
+            min_request_interval_sec=cfg.min_request_interval_sec,
+        )
+    else:
+        dock_cfg = OpenAICompatConfig(
+            model=cfg.model,
+            base_url=cfg.base_url,
+            api_key_env=cfg.api_key_env,
+            temperature=cfg.temperature,
+            max_tokens=max(cfg.max_tokens, 8192),
+            max_turns=cfg.max_turns,
+            timeout_sec=max(cfg.timeout_sec, 90.0),
+            max_retries=cfg.max_retries,
+            base_retry_delay_sec=cfg.base_retry_delay_sec,
+            min_request_interval_sec=cfg.min_request_interval_sec,
+            extra_headers=cfg.extra_headers,
+        )
+
+    plugin = DrugDockingV2Plugin(DOCKING_V2_DEFAULT_DATA_DIR, seed=42, exhaustiveness=4, cpu=4)
+    reg = Registry()
+    reg.register_plugin(plugin)
+    bm = plugin.benchmark()
+
+    manifest = preregister(
+        reg,
+        prereg_id=f"llm-docking-v2-clean-{_safe_model_slug(dock_cfg.model)}",
+        workflow=bm.workflow,
+        benchmark_spec=bm.spec_text,
+        items=bm.items,
+        train_subjects=bm.train_subjects,
+        answer_key=bm.answer_key,
+        allowed_tools=list(DOCKING_V2_ALLOWED_TOOLS),
+    )
+    agent, stats = make_mcp_agent(
+        config=dock_cfg,
+        system_prompt=DOCKING_SYSTEM_PROMPT,
+        submit_answer_schema=DOCKING_SUBMIT_SCHEMA,
+    )
+    run_dir = _fresh_run_dir(d_dir / "clean")
+    t0 = time.monotonic()
+    report = run_agent_eval(
+        reg,
+        RunConfig(
+            run_dir=run_dir,
+            prereg_id=manifest.prereg_id,
+            workflow=bm.workflow,
+            benchmark_spec=bm.spec_text,
+            allowed_tools=list(DOCKING_V2_ALLOWED_TOOLS),
+            agent_visible_roots=[plugin.visible_dir],
+            sealed_paths=plugin.sealed_paths(),
+            offline=True,
+        ),
+        manifest,
+        bm.items,
+        agent,
+        train_subjects=bm.train_subjects,
+        answer_key=bm.answer_key,
+        kb_docs=bm.kb_docs,
+        scorer=docking_v2_scorer(DOCKING_V2_DEFAULT_DATA_DIR, rmsd_threshold=2.0, run_posebusters=True),
+        budget=AgentBudget(max_steps=8),
+        extra_pre_gates=plugin.extra_pre_gates(),
+    )
+    elapsed = round(time.monotonic() - t0, 2)
+    trace_ok, trace_problems = verify_trace(run_dir / "trace.jsonl", expected_head=report.trace_head, single_run=True)
+
+    summary = {
+        "domain": "docking_v2",
+        "model": dock_cfg.model,
+        "status": report.status,
+        "n_items": report.n_items,
+        "elapsed_sec": elapsed,
+        "manifest_sha256": report.manifest_sha256,
+        "outputs_sha256": report.outputs_sha256,
+        "trace_head": report.trace_head,
+        "gates_passed": sum(1 for g in report.gates.values() if g["passed"]),
+        "gates_total": len(report.gates),
+        "scores": {k: v for k, v in report.scores.items() if k != "per_item"},
+        "llm_stats": stats.to_dict(),
+        "verify_trace_single_run": {"ok": trace_ok, "problems": trace_problems},
+    }
+    (d_dir / "summary_docking.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return summary
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run real Gemini LLM agent evaluations on v2 domains.")
-    parser.add_argument("--domain", choices=["genomics", "neuro", "all"], default="all")
+    parser = argparse.ArgumentParser(description="Run real LLM agent evaluations on v2 domains.")
+    parser.add_argument("--domain", choices=["genomics", "neuro", "docking", "all"], default="all")
+    parser.add_argument("--provider", choices=["gemini", "openai-compat"], default="gemini")
     parser.add_argument("--model", default="gemini-3.5-flash-lite")
-    parser.add_argument("--neuro-limit", type=int, default=40, help="Stratified neuro_eeg_v2 epoch count (0 = all 160)")
+    parser.add_argument("--base-url", default=OPENAI_COMPAT_DEFAULT_BASE_URL)
+    parser.add_argument("--api-key-env", default="")
+    parser.add_argument("--max-tokens", type=int, default=1024)
+    parser.add_argument("--neuro-limit", type=int, default=16, help="Stratified neuro_eeg_v2 epoch count (0 = all 160)")
     parser.add_argument("--out-dir", default="runs/v2_llm_eval")
     parser.add_argument("--min-interval", type=float, default=0.0)
     args = parser.parse_args()
 
-    cfg = GeminiConfig(model=args.model, min_request_interval_sec=args.min_interval)
+    if args.provider == "openai-compat":
+        api_key_env = args.api_key_env or "HF_TOKEN"
+        cfg: GeminiConfig | OpenAICompatConfig = OpenAICompatConfig(
+            model=args.model,
+            base_url=args.base_url,
+            api_key_env=api_key_env,
+            max_tokens=args.max_tokens,
+            min_request_interval_sec=args.min_interval,
+        )
+    else:
+        api_key_env = args.api_key_env or "GEMINI_API_KEY"
+        cfg = GeminiConfig(
+            model=args.model,
+            api_key_env=api_key_env,
+            max_output_tokens=args.max_tokens,
+            min_request_interval_sec=args.min_interval,
+        )
+
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    summary: dict[str, Any] = {"model": args.model, "results": {}}
+    summary: dict[str, Any] = {"provider": args.provider, "model": args.model, "results": {}}
     if args.domain in ("genomics", "all"):
         summary["results"]["genomics_replay_v2"] = run_genomics_v2_llm(cfg, out_dir)
     if args.domain in ("neuro", "all"):
         summary["results"]["neuro_eeg_v2"] = run_neuro_v2_llm(cfg, out_dir, neuro_limit=args.neuro_limit)
+    if args.domain in ("docking", "all"):
+        summary["results"]["docking_v2"] = run_docking_v2_llm(cfg, out_dir)
 
     summary_path = out_dir / f"summary_{args.domain}.json"
     summary_path.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")

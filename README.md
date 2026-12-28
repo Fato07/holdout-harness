@@ -35,14 +35,17 @@ All three v2 domains extend the harness with real public EEG waveforms, an expan
 
 ## LLM Agent-Track Evaluations (`llm_agent.py`)
 
-A stdlib MCP agent adapter (`src/holdout_harness/llm_agent.py`, runner `examples/run_v2_llm_eval.py`) was audited on clean vs leaked v2 splits (`offline = True`, remote lookup tools blocked):
+A stdlib multi-provider MCP agent adapter (`src/holdout_harness/llm_agent.py`, supporting Gemini and OpenAI-compatible chat-completions endpoints via `examples/run_v2_llm_eval.py --provider {gemini,openai-compat}`) was audited across two distinct model families on clean vs leaked v2 splits (`offline = True`, remote lookup tools blocked):
 
 | Domain | Model & Scope | Clean Score | Leaked Ablation | Measured Inflation | Gate & Anti-Gaming Notes |
 | --- | --- | --- | --- | --- | --- |
 | `genomics_replay_v2` | `gemini-3.1-flash-lite` (`n = 10`, clean single-run traces) | `top1 = 0.80` (8/10), `top3 = 0.90`, `mrr = 0.875` | `top1 = 1.00` (10/10), `top3 = 1.00`, `mrr = 1.000` | `+0.20` top-1, `+0.10` top-3, `+0.125` MRR | `8/8` gates passed clean; `40` MCP calls/run, `0` errors |
-| `genomics_replay_v2` | `gemini-3.5-flash-lite` (`n = 10`, refreshed single-run traces) | `top1 = 0.80` (8/10), `top3 = 0.80`, `mrr = 0.817` | `top1 = 0.80` (8/10), `top3 = 0.80`, `mrr = 0.800` | `0.00` top-1 (anti-gaming rejected `2/10` leaked) | Pre-run gate aborts with `0` API calls (`14` findings); scorer rejected `1/10` clean and `2/10` leaked items for evidence validation |
-| `neuro_eeg_v2` | `gemini-3.5-flash-lite` (`n = 16` stratified pilot, refreshed single-run traces) | `accuracy = 0.5625` (9/16), `macro_f1 = 0.5625` | `accuracy = 0.7500` (12/16), `macro_f1 = 0.7648` | `+0.1875` acc, `+0.2023` macro-F1 | Pre-run gate aborts with `0` API calls (`3` findings); `n = 16` pilot (not comparable to `n = 160` reference; `64` RPM retries on free tier) |
-| `docking_v2` | `gemini-3.5-flash-lite` (`n = 8`, refreshed single-run trace) | `both_pass = 0.50` (4/8), `pb_pass = 1.0` (8/8), `mean_rmsd = 3.9349 A` | n/a (4/4 staged negative controls abort pre-run) | n/a | `9/9` gates passed, `0` errors, `8/8` affinity-consistent; offline remote PDB lookup blocked |
+| `genomics_replay_v2` | `gemini-3.5-flash-lite` (`n = 10`, single-run traces) | `top1 = 0.80` (8/10), `top3 = 0.80`, `mrr = 0.817` | `top1 = 0.80` (8/10), `top3 = 0.80`, `mrr = 0.800` | `0.00` top-1 (anti-gaming rejected `2/10` leaked) | Pre-run gate aborts with `0` API calls (`14` findings); scorer rejected `1/10` clean and `2/10` leaked items for evidence validation |
+| `genomics_replay_v2` | `Qwen/Qwen4-35B-A3B` (`n = 10`, OpenAI-compat, single-run traces) | `top1 = 0.60` (6/10), `top3 = 0.80`, `mrr = 0.713` | `top1 = 0.80` (8/10), `top3 = 0.80`, `mrr = 0.800` | `+0.20` top-1, `+0.088` MRR | Pre-run gate aborts with `0` API calls (`14` findings); `8/8` gates passed clean; `1` non-submission clean, `2` evidence rejections leaked |
+| `neuro_eeg_v2` | `gemini-3.5-flash-lite` (`n = 16` stratified pilot, single-run traces) | `accuracy = 0.5625` (9/16), `macro_f1 = 0.5625` | `accuracy = 0.7500` (12/16), `macro_f1 = 0.7648` | `+0.1875` acc, `+0.2023` macro-F1 | Pre-run gate aborts with `0` API calls (`3` findings); `n = 16` pilot (not comparable to `n = 160` reference; `64` RPM retries on free tier) |
+| `neuro_eeg_v2` | `Qwen/Qwen4-35B-A3B` (`n = 16` stratified pilot, OpenAI-compat, single-run traces) | `accuracy = 0.6875` (11/16), `macro_f1 = 0.7317` | `accuracy = 1.0000` (16/16), `macro_f1 = 1.0000` | `+0.3125` acc, `+0.2683` macro-F1 | Pre-run gate aborts with `0` API calls (`3` findings); `9/9` gates passed clean; `2` non-submissions counted as false negatives in `macro_f1` |
+| `docking_v2` | `gemini-3.5-flash-lite` (`n = 8`, single-run trace) | `both_pass = 0.50` (4/8), `pb_pass = 1.0` (8/8), `mean_rmsd = 3.9349 A` | n/a (4/4 staged negative controls abort pre-run) | n/a | `9/9` gates passed, `0` errors, `8/8` affinity-consistent; offline remote PDB lookup blocked |
+| `docking_v2` | `Qwen/Qwen4-35B-A3B` (`n = 8`, OpenAI-compat, single-run trace) | `both_pass = 0.50` (4/8), `pb_pass = 1.0` (8/8), `mean_rmsd = 4.1129 A` | n/a (4/4 staged negative controls abort pre-run) | n/a | `9/9` gates passed, `0` errors, `8/8` affinity-consistent; `24` API calls (`0` retries), `32` MCP calls |
 
 ## Caveats & Scope Boundaries
 
@@ -51,8 +54,8 @@ A stdlib MCP agent adapter (`src/holdout_harness/llm_agent.py`, runner `examples
 - **`docking_v1` and `docking_v2` runtime environment:** Core harness tests, `llm_agent.py` mock tests, and stdlib demos require only Python 3.11+ standard library and `pytest`. `docking_v1` and `docking_v2` require the local CPU venv (`.venv-docking` with `vina`, `openbabel-wheel`, `rdkit`, and `posebusters`); when using both `openbabel` and `rdkit`/`vina` in the same Python process, import `from openbabel import pybel` first. In `docking_v2`, `box_center` is shifted `1.800 A` off `crystal_centroid` and checked by a `>= 1.0 A` pre-run integrity gate.
 - **`neuro_eeg_v2` statistical power & blinding:** `subject_id` is stripped from `data/neuro_eeg_v2/agent_visible/test_epochs.json` and kept only in `sealed/` for split-integrity gates. At `n = 160` test epochs (4 holdout subjects), the 3-channel reference margin over `Pz_Oz`-only (`0.8125` vs `0.7750` 1-NN and `0.7563` zscore 5-NN; `0.7938` vs `0.7563` after removing `log10_total_power`) is underpowered (`p > 0.34`).
 - **`genomics_replay_v2` curation-lag snapshot:** `data/genomics_v2/agent_visible/hpo_snapshot_curation_lag.json` (91 genes) was captured on 25 Dec 2026 (`2026-12-25T12:09:09Z`) via the public JAX HPO API relying on curation lag (verified absent of all 10 Dec 2026 case-report PMIDs), not a pre-`2026-12-01` archive freeze.
-- **What the offline v2 / v2.1 audit verified vs left unverified:**
-  - *Verified offline:* 2x bit-exact demo replays for `neuro_eeg_v2`, `genomics_replay_v2`, and `docking_v2`, all pre-run split/leakage negative controls (`agent_invocations = 0`) and scorer anti-gaming checks, `verify_trace(single_run=True)` rejection of appended multi-run traces, GitHub Actions fresh-clone CI workflow (`.github/workflows/ci.yml`), full local suite (`85 passed`), simulated fresh public clone (`54 passed, 31 skipped`), where `tests/test_v2_plugins_fresh_clone.py`, `tests/test_docking_v2.py`, and `tests/test_llm_agent.py` exercise the core harness, `llm_agent.py`, and all three v2 plugins on synthetic temporary fixtures rather than reproducing the reported domain scores (the 31 real-fixture domain tests skip cleanly when gitignored `data/*/sealed/` is absent), plus single-run (`run_start == 1`) trace verification across all 7 refreshed `runs/v2_llm_eval/` traces and `runs/llm_agent_v2/`.
+- **What the offline v2 / v2.2 audit verified vs left unverified:**
+  - *Verified offline:* 2x bit-exact demo replays for `neuro_eeg_v2`, `genomics_replay_v2`, and `docking_v2`, all pre-run split/leakage negative controls (`agent_invocations = 0`) and scorer anti-gaming checks (including counting `run_error` non-submissions as false negatives in `neuro_eeg_v2` `macro_f1`), `verify_trace(single_run=True)` rejection of appended multi-run traces, GitHub Actions fresh-clone CI workflow (`.github/workflows/ci.yml`), full local suite (`88 passed`), simulated fresh public clone (`56 passed, 32 skipped`), where `tests/test_v2_plugins_fresh_clone.py`, `tests/test_docking_v2.py`, and `tests/test_llm_agent.py` exercise the core harness, `llm_agent.py`, and all three v2 plugins on synthetic temporary fixtures rather than reproducing the reported domain scores (the 32 real-fixture domain tests skip cleanly when gitignored `data/*/sealed/` is absent), plus single-run (`run_start == 1`) trace verification across all 7 `runs/v2_llm_eval/` (`gemini-3.5-flash-lite`) and all 7 `runs/v2_llm_eval_model2/` (`Qwen/Qwen4-35B-A3B`) traces.
   - *Still unverified:* online re-fetch of the 6 new December 2026 Europe PMC full-text XMLs, raw PhysioNet Sleep-EDF EDF waveforms, and raw RCSB mmCIF files during the offline audit; absence of indirect (non-PMID) HPO annotation updates between `2026-12-01` and `2026-12-25`; and full `n = 160` `neuro_eeg_v2` LLM evaluation (kept at `n = 16` stratified pilot because free-tier RPM throttling triggered `64` retries across clean + leaked runs).
 - **Sealed artifacts:** Answer keys, unblinded provenance, and raw/candidate fixtures live under `data/*/sealed/` and `fixtures/` (excluded via `.gitignore`) and are enforced as sealed paths by the runner.
 
@@ -64,7 +67,7 @@ Run the unified v1 runner across all three domains and write `artifacts/v1_demo_
 PYTHONPATH=src .venv-docking/bin/python examples/run_all_v1_demos.py
 ```
 
-Run the full test suite (85 tests locally across core harness, `llm_agent.py`, v1 domains, v2 domains, and synthetic fresh-clone v2 plugin tests; on a fresh public clone without gitignored `data/*/sealed/`, `54 passed, 31 skipped`, also run in `.github/workflows/ci.yml`, exercising the core harness, `llm_agent.py`, and all three v2 plugins on synthetic temporary fixtures rather than reproducing reported domain scores):
+Run the full test suite (88 tests locally across core harness, `llm_agent.py`, v1 domains, v2 domains, and synthetic fresh-clone v2 plugin tests; on a fresh public clone without gitignored `data/*/sealed/`, `56 passed, 32 skipped`, also run in `.github/workflows/ci.yml`, exercising the core harness, `llm_agent.py`, and all three v2 plugins on synthetic temporary fixtures rather than reproducing reported domain scores):
 
 ```bash
 PYTHONPATH=src .venv-docking/bin/pytest -q
@@ -80,6 +83,11 @@ PYTHONPATH=src .venv-docking/bin/python examples/run_neuro_v2_demo.py
 PYTHONPATH=src .venv-docking/bin/python examples/run_genomics_v2_demo.py
 PYTHONPATH=src .venv-docking/bin/python examples/run_docking_v2_demo.py
 PYTHONPATH=src python3 examples/run_demo.py
-# Live LLM agent-track eval (requires GEMINI_API_KEY; offline mock tests run via pytest tests/test_llm_agent.py):
-PYTHONPATH=src python3 examples/run_v2_llm_eval.py --domain genomics
+# Live LLM agent-track eval (offline mock tests run via pytest tests/test_llm_agent.py):
+# Gemini (requires GEMINI_API_KEY):
+PYTHONPATH=src python3 examples/run_v2_llm_eval.py --provider gemini --domain genomics
+# OpenAI-compatible endpoint (e.g., Hugging Face Router with HF_TOKEN):
+PYTHONPATH=src .venv-docking/bin/python examples/run_v2_llm_eval.py \
+  --provider openai-compat --base-url https://router.huggingface.co/v1 \
+  --api-key-env HF_TOKEN --model Qwen/Qwen4-35B-A3B --domain all
 ```

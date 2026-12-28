@@ -214,3 +214,41 @@ def test_scorer_rejects_all_negative_controls():
         assert res["n_valid_submissions"] == 0, expected_reason
         assert res["n_rejected_submissions"] == 1, expected_reason
         assert res["per_item"][0]["reason"] == expected_reason
+
+
+def test_scorer_counts_run_error_as_false_negative():
+    plugin, _, bm, _ = _setup_plugin()
+    scorer = neuro_eeg_v2_scorer(NEURO_EEG_V2_DEFAULT_DATA_DIR)
+    train_payload = json.loads((plugin.visible_dir / "train_epochs.json").read_text(encoding="utf-8"))
+    test_payload = json.loads((plugin.visible_dir / "test_epochs.json").read_text(encoding="utf-8"))
+
+    # Pick one correct item of class C and one run_error item of the same class C.
+    ep0 = test_payload["test_epochs"][0]
+    truth0 = bm.answer_key[ep0["item_id"]]
+    ep1 = next(e for e in test_payload["test_epochs"][1:] if bm.answer_key[e["item_id"]] == truth0)
+    tr_match = next(e["epoch_id"] for e in train_payload["train_epochs"] if e["label"] == truth0)
+    exp0 = compute_sleep_edf_features(ep0["features"])
+    good_scores = {c: (0.9 if c == truth0 else 0.1) for c in test_payload["classes"]}
+    good_payload = {
+        "predicted_class": truth0,
+        "class_scores": good_scores,
+        "evidence": {
+            "epoch_id": ep0["epoch_id"],
+            "nearest_train_epoch_id": tr_match,
+            "fpz_cz_dominant_band": exp0["fpz_cz_dominant_band"],
+            "pz_oz_dominant_band": exp0["pz_oz_dominant_band"],
+            "eog_h_dominant_band": exp0["eog_h_dominant_band"],
+        },
+    }
+    res = scorer(
+        [
+            EvalResult(item_id=ep0["item_id"], subject_id="s1", status="ok", output={"answer": good_payload}, error=None),
+            EvalResult(item_id=ep1["item_id"], subject_id="s1", status="error", output=None, error="agent_did_not_submit"),
+        ],
+        bm.answer_key,
+    )
+    assert res["errors"] == 1
+    assert res["accuracy"] == 0.5
+    # 1 TP, 0 FP, 1 FN -> F1 for truth0 must be 2*1/(2*1+0+1) = 2/3, not 1.0
+    assert abs(res["per_class_f1"][truth0] - (2.0 / 3.0)) < 1e-6
+    assert abs(res["macro_f1"] - ((2.0 / 3.0) / len(test_payload["classes"]))) < 1e-5

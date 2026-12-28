@@ -451,8 +451,11 @@ def neuro_eeg_v2_scorer(
             if r.status != "ok" or r.error is not None:
                 errors += 1
                 n_rejected += 1
+                truth = answer_key.get(r.item_id)
+                if truth is not None and str(truth) in fn:
+                    fn[str(truth)] += 1
                 err_detail = r.error if r.error is not None else r.status
-                per_item.append({"item_id": r.item_id, "valid": False, "reason": f"run_error:{err_detail}"})
+                per_item.append({"item_id": r.item_id, "valid": False, "reason": f"run_error:{err_detail}", "correct": False})
                 continue
 
             ep = test_by_item.get(r.item_id)
