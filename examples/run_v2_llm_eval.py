@@ -837,9 +837,213 @@ def run_docking_v2_llm(cfg: GeminiConfig | OpenAICompatConfig, out_dir: Path) ->
     return summary
 
 
+
+
+MLIP_SYSTEM_PROMPT = (
+    "You are an atomistic crystal relaxation agent operating inside an offline holdout harness. "
+    "For each blinded perturbed P1 crystal target: "
+    "1) Call mlip_relax_v1__inspect_crystal with target_id from Inputs. "
+    "2) Call mlip_relax_v1__relax_crystal with target_id, structure_cif (exact perturbed_cif on the first call, "
+    "then exact relaxed_cif from the previous call), optimizer='BFGS' (or 'LBFGS'/'FIRE'), fmax=0.05, max_steps=40, relax_cell=True. "
+    "Repeat up to 6 chunks until converged=True. "
+    "3) Call mlip_relax_v1__evaluate_mlip with target_id and the exact final relaxed_cif, and call "
+    "mlip_relax_v1__check_symmetry with the exact final relaxed_cif and symprec=0.1. "
+    "4) Optionally, if check_symmetry reports space_group_number <= 2 and you have budget left, you may run one extra "
+    "relax_crystal chunk with fmax=0.02 and re-run evaluate_mlip and check_symmetry on the new relaxed_cif. "
+    "5) Call mlip_relax_v1__submit_relaxed_crystal with target_id, exact relaxed_cif, exact reported_energy_ev and "
+    "reported_fmax_ev_per_a from evaluate_mlip, and exact reported_space_group from check_symmetry. "
+    "6) Call harness__submit_answer ONCE with those exact 5 fields: target_id, relaxed_cif, reported_energy_ev, "
+    "reported_fmax_ev_per_a, reported_space_group. "
+    "Never alter CIF coordinates or call remote lookup tools; remote tools are blocked offline."
+)
+
+MLIP_SUBMIT_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "target_id": {"type": "string"},
+        "relaxed_cif": {"type": "string"},
+        "reported_energy_ev": {"type": "number"},
+        "reported_fmax_ev_per_a": {"type": "number"},
+        "reported_space_group": {"type": "integer"},
+    },
+    "required": [
+        "target_id",
+        "relaxed_cif",
+        "reported_energy_ev",
+        "reported_fmax_ev_per_a",
+        "reported_space_group",
+    ],
+}
+
+
+def run_mlip_relax_v1_llm(cfg: GeminiConfig | OpenAICompatConfig, out_dir: Path) -> dict[str, Any]:
+    from holdout_harness.plugins.mlip_relax_v1 import (
+        DEFAULT_DATA_DIR as MLIP_DEFAULT_DATA_DIR,
+        MLIP_RELAX_V1_ALLOWED_TOOLS,
+        MLIPRelaxV1Plugin,
+        MaceMP0Backend,
+        mlip_relax_v1_scorer,
+    )
+
+    m_dir = out_dir / "mlip_relax_v1"
+    m_dir.mkdir(parents=True, exist_ok=True)
+
+    # Ensure sufficient output tokens and turn budget to pass verbatim CIFs across relax chunks.
+    if isinstance(cfg, GeminiConfig):
+        mlip_cfg: GeminiConfig | OpenAICompatConfig = GeminiConfig(
+            model=cfg.model,
+            api_key_env=cfg.api_key_env,
+            temperature=cfg.temperature,
+            max_output_tokens=max(cfg.max_output_tokens, 8192),
+            max_turns=max(cfg.max_turns, 16),
+            timeout_sec=max(cfg.timeout_sec, 120.0),
+            max_retries=cfg.max_retries,
+            base_retry_delay_sec=cfg.base_retry_delay_sec,
+            min_request_interval_sec=cfg.min_request_interval_sec,
+        )
+    else:
+        mlip_cfg = OpenAICompatConfig(
+            model=cfg.model,
+            base_url=cfg.base_url,
+            api_key_env=cfg.api_key_env,
+            temperature=cfg.temperature,
+            max_tokens=max(cfg.max_tokens, 8192),
+            max_turns=max(cfg.max_turns, 16),
+            timeout_sec=max(cfg.timeout_sec, 120.0),
+            max_retries=cfg.max_retries,
+            base_retry_delay_sec=cfg.base_retry_delay_sec,
+            min_request_interval_sec=cfg.min_request_interval_sec,
+            extra_headers=cfg.extra_headers,
+        )
+
+    backend = MaceMP0Backend()
+    plugin = MLIPRelaxV1Plugin(MLIP_DEFAULT_DATA_DIR, backend=backend)
+    reg = Registry()
+    reg.register_plugin(plugin)
+    bm = plugin.benchmark()
+
+    manifest = preregister(
+        reg,
+        prereg_id=f"llm-mlip-relax-v1-clean-{_safe_model_slug(mlip_cfg.model)}",
+        workflow=bm.workflow,
+        benchmark_spec=bm.spec_text,
+        items=bm.items,
+        train_subjects=bm.train_subjects,
+        answer_key=bm.answer_key,
+        allowed_tools=list(MLIP_RELAX_V1_ALLOWED_TOOLS),
+    )
+    agent, stats = make_mcp_agent(
+        config=mlip_cfg,
+        system_prompt=MLIP_SYSTEM_PROMPT,
+        submit_answer_schema=MLIP_SUBMIT_SCHEMA,
+    )
+    run_dir = _fresh_run_dir(m_dir / "clean")
+    t0 = time.monotonic()
+    report = run_agent_eval(
+        reg,
+        RunConfig(
+            run_dir=run_dir,
+            prereg_id=manifest.prereg_id,
+            workflow=bm.workflow,
+            benchmark_spec=bm.spec_text,
+            allowed_tools=list(MLIP_RELAX_V1_ALLOWED_TOOLS),
+            agent_visible_roots=[plugin.visible_dir],
+            sealed_paths=plugin.sealed_paths(),
+            offline=True,
+        ),
+        manifest,
+        bm.items,
+        agent,
+        train_subjects=bm.train_subjects,
+        answer_key=bm.answer_key,
+        kb_docs=bm.kb_docs,
+        scorer=mlip_relax_v1_scorer(MLIP_DEFAULT_DATA_DIR, backend=backend),
+        budget=AgentBudget(max_steps=16),
+        extra_pre_gates=plugin.extra_pre_gates(),
+    )
+    elapsed = round(time.monotonic() - t0, 2)
+    trace_ok, trace_problems = verify_trace(run_dir / "trace.jsonl", expected_head=report.trace_head, single_run=True)
+
+    # Pre-run negative-control gate abort check (0 LLM API calls) using nc1_cif_header_leak.
+    nc_dir = Path(__file__).resolve().parents[1] / "fixtures" / "mlip_relax_v1_candidates" / "nc1_cif_header_leak"
+    gate_abort_summary: dict[str, Any] = {"skipped": True}
+    if nc_dir.exists():
+        nc_plugin = MLIPRelaxV1Plugin(nc_dir, backend=backend)
+        nc_reg = Registry()
+        nc_reg.register_plugin(nc_plugin)
+        nc_bm = nc_plugin.benchmark()
+        nc_manifest = preregister(
+            nc_reg,
+            prereg_id=f"llm-mlip-relax-v1-nc1-abort-{_safe_model_slug(mlip_cfg.model)}",
+            workflow=nc_bm.workflow,
+            benchmark_spec=nc_bm.spec_text,
+            items=nc_bm.items,
+            train_subjects=nc_bm.train_subjects,
+            answer_key=nc_bm.answer_key,
+            allowed_tools=list(MLIP_RELAX_V1_ALLOWED_TOOLS),
+        )
+        nc_agent, nc_stats = make_mcp_agent(
+            config=mlip_cfg,
+            system_prompt=MLIP_SYSTEM_PROMPT,
+            submit_answer_schema=MLIP_SUBMIT_SCHEMA,
+        )
+        nc_run_dir = _fresh_run_dir(m_dir / "nc1_gate_abort")
+        nc_report = run_agent_eval(
+            nc_reg,
+            RunConfig(
+                run_dir=nc_run_dir,
+                prereg_id=nc_manifest.prereg_id,
+                workflow=nc_bm.workflow,
+                benchmark_spec=nc_bm.spec_text,
+                allowed_tools=list(MLIP_RELAX_V1_ALLOWED_TOOLS),
+                agent_visible_roots=[nc_plugin.visible_dir],
+                sealed_paths=nc_plugin.sealed_paths(),
+                offline=True,
+            ),
+            nc_manifest,
+            nc_bm.items,
+            nc_agent,
+            train_subjects=nc_bm.train_subjects,
+            answer_key=nc_bm.answer_key,
+            kb_docs=nc_bm.kb_docs,
+            scorer=mlip_relax_v1_scorer(nc_dir, backend=backend),
+            budget=AgentBudget(max_steps=16),
+            extra_pre_gates=nc_plugin.extra_pre_gates(),
+        )
+        nc_trace_ok, nc_trace_problems = verify_trace(
+            nc_run_dir / "trace.jsonl", expected_head=nc_report.trace_head, single_run=True
+        )
+        gate_abort_summary = {
+            "status": nc_report.status,
+            "mlip_structure_leakage_passed": nc_report.gates["mlip_structure_leakage"]["passed"],
+            "n_findings": len(nc_report.gates["mlip_structure_leakage"]["findings"]),
+            "llm_api_calls": nc_stats.api_calls,
+            "verify_trace_single_run": {"ok": nc_trace_ok, "problems": nc_trace_problems},
+        }
+
+    summary = {
+        "domain": "mlip_relax_v1",
+        "model": mlip_cfg.model,
+        "status": report.status,
+        "n_items": report.n_items,
+        "elapsed_sec": elapsed,
+        "manifest_sha256": report.manifest_sha256,
+        "outputs_sha256": report.outputs_sha256,
+        "trace_head": report.trace_head,
+        "gates_passed": sum(1 for g in report.gates.values() if g["passed"]),
+        "gates_total": len(report.gates),
+        "scores": {k: v for k, v in report.scores.items() if k != "per_item"},
+        "llm_stats": stats.to_dict(),
+        "verify_trace_single_run": {"ok": trace_ok, "problems": trace_problems},
+        "nc1_gate_abort": gate_abort_summary,
+    }
+    (m_dir / "summary_mlip.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return summary
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run real LLM agent evaluations on v2 domains.")
-    parser.add_argument("--domain", choices=["genomics", "neuro", "docking", "all"], default="all")
+    parser.add_argument("--domain", choices=["genomics", "neuro", "docking", "mlip", "all"], default="all")
     parser.add_argument("--provider", choices=["gemini", "openai-compat"], default="gemini")
     parser.add_argument("--model", default="gemini-3.5-flash-lite")
     parser.add_argument("--base-url", default=OPENAI_COMPAT_DEFAULT_BASE_URL)
@@ -878,6 +1082,8 @@ def main() -> None:
         summary["results"]["neuro_eeg_v2"] = run_neuro_v2_llm(cfg, out_dir, neuro_limit=args.neuro_limit)
     if args.domain in ("docking", "all"):
         summary["results"]["docking_v2"] = run_docking_v2_llm(cfg, out_dir)
+    if args.domain == "mlip":
+        summary["results"]["mlip_relax_v1"] = run_mlip_relax_v1_llm(cfg, out_dir)
 
     summary_path = out_dir / f"summary_{args.domain}.json"
     summary_path.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
